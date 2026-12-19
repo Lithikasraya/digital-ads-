@@ -10,9 +10,8 @@ import { AppProviders } from "@/components/providers/AppProviders";
 import { BackgroundScene } from "@/components/layout/BackgroundScene";
 
 export const metadata: Metadata = {
-  title: "DATAI2I — Ad Intelligence & Agency Operating System",
-  description:
-    "Connected, real-time digital ads platform for creative production, holographic analytics, approvals, and campaign execution.",
+  title: "Digital Ads",
+  description: "Digital Ads",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

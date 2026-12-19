@@ -495,9 +495,7 @@ export function AppShell({
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-4 text-[11px] text-[#96ABC9] sm:px-6 lg:px-8">
           <div className="flex items-center gap-2.5">
             <span className="animate-neon-pulse h-1.5 w-1.5 rounded-full bg-[#5DA5E5]" />
-            <span className="font-medium text-[#CDD5E3]">DATAI2I</span>
-            <span className="opacity-60">·</span>
-            <span>Ad Intelligence &amp; Agency Operating System</span>
+            <span className="font-medium text-[#CDD5E3]">Digital Ads</span>
           </div>
           <div className="flex items-center gap-4">
             <Link href={homeHref} className="transition-colors hover:text-[#8AC4FF]">

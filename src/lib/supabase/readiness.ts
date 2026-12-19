@@ -32,7 +32,7 @@ export interface SupabaseReadinessReport {
 }
 
 /**
- * Exact table/column contract required by the DATAI2I Two-Portal application.
+ * Exact table/column contract required by the Digital Ads Two-Portal application.
  */
 export const REQUIRED_SCHEMA: Record<string, string[]> = {
   roles: ["key", "name", "description", "permissions", "created_at"],
@@ -327,7 +327,7 @@ export async function checkSupabaseReadiness(): Promise<SupabaseReadinessReport>
         missingColumns,
         permissionErrors,
         summaryMessage:
-          "No required DATAI2I tables were found in the public schema. Run supabase/migrations/0007_incremental_safe_setup.sql to initialize the database safely.",
+          "No required Digital Ads tables were found in the public schema. Run supabase/migrations/0007_incremental_safe_setup.sql to initialize the database safely.",
       };
     }
 
