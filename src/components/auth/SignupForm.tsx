@@ -111,7 +111,7 @@ export function SignupForm({ supabaseReady }: SignupFormProps) {
       initial={{ opacity: 0, x: 26, scale: 0.98 }}
       animate={{ opacity: 1, x: 0, scale: 1 }}
       transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      className="w-full max-w-[420px]"
+      className="w-full max-w-[452px]"
     >
       <div className="circuit-border">
         <div className="circuit-border-inner p-7 sm:p-8">

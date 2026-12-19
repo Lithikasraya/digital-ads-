@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
 import { AlertCircle, CheckCircle2, KeyRound, Loader2, Lock, User } from "lucide-react";
 import { DataI2ILogo } from "@/components/brand/DataI2ILogo";
+import { AuthHeroBlock } from "@/components/auth/AuthHeroBlock";
 import { FloatingField } from "@/components/auth/FloatingField";
 
 function SetupPasswordInner() {
@@ -65,7 +66,7 @@ function SetupPasswordInner() {
       initial={{ opacity: 0, x: 26, scale: 0.98 }}
       animate={{ opacity: 1, x: 0, scale: 1 }}
       transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      className="w-full max-w-[420px]"
+      className="w-full max-w-[452px]"
     >
       <div className="circuit-border">
         <div className="circuit-border-inner p-7 sm:p-8">
@@ -177,20 +178,17 @@ function SetupPasswordInner() {
 
 export default function SetupPasswordPage() {
   return (
-    <main className="relative flex min-h-screen w-full items-center justify-center px-4 py-10 sm:px-8 lg:px-14">
-      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 lg:grid-cols-12">
-        <div className="hidden lg:col-span-7 lg:flex lg:min-h-[70vh] lg:flex-col lg:justify-end">
-          <div className="max-w-md space-y-2 rounded-2xl border border-[#5DA5E5]/20 bg-[#050D1B]/45 p-5 backdrop-blur-md">
-            <p className="font-display text-2xl font-bold text-[#EEF3FB]">
-              Secure credential activation.
-            </p>
-            <p className="text-xs leading-relaxed text-[#CDD5E3]/85">
-              Set a strong password (8+ characters) to activate your account or complete recovery.
-            </p>
-          </div>
-        </div>
+    <main className="flex min-h-screen w-full items-center justify-center px-5 py-10 sm:px-8 lg:px-12">
+      <div className="mx-auto flex w-full max-w-[1280px] flex-col items-center justify-center gap-10 md:flex-row md:items-center md:justify-between md:gap-12">
+        <section className="flex w-full justify-start md:flex-1">
+          <AuthHeroBlock
+            badgeText="Credential Security"
+            lines={["Secure password", "& account", "activation."]}
+            description="Set a strong password (8+ characters) to activate your invitation or complete Supabase recovery."
+          />
+        </section>
 
-        <div className="flex w-full justify-center lg:col-span-5 lg:justify-end">
+        <section className="flex w-full justify-center md:w-auto md:shrink-0 md:justify-end">
           <Suspense
             fallback={
               <div className="rounded-2xl border border-[#5DA5E5]/25 bg-[#0C1A30]/80 px-6 py-4 text-sm text-[#CDD5E3] backdrop-blur-md">
@@ -200,7 +198,7 @@ export default function SetupPasswordPage() {
           >
             <SetupPasswordInner />
           </Suspense>
-        </div>
+        </section>
       </div>
     </main>
   );
