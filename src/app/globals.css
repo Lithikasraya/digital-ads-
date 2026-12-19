@@ -2,52 +2,110 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* ============================================================================
+   DATAI2I — Central Futuristic Ad-Tech Palette
+   Verified directly against the 20 holographic hub frames
+   (public/media/frames/video-1797654179628_ec7f7466-jpg-frames/)
+   ============================================================================ */
 :root {
-  --background: #f7f6fb;
-  --foreground: #15121f;
-  --surface: #ffffff;
-  --surface-elevated: #ffffff;
-  --surface-tint: #eadfff;
-  --border: #e7e2f3;
-  --muted: #f2eefb;
-  --muted-foreground: #625a7a;
-  --primary: #3e346f;
-  --primary-foreground: #ffffff;
-  --secondary: #554985;
-  --secondary-foreground: #ffffff;
-  --electric: #592ce5;
-  --plum: #24182d;
-  --guava: #ff867f;
-  --accent-lime: #d5fa73;
-  --accent-lime-foreground: #15121f;
-  --ring: #592ce5;
+  /* Core Ad-Tech Tokens */
+  --bg: #050d1b;
+  --bg-deep: #030812;
+  --panel: #22395c;
+  --panel-deep: #0c1a30;
+  --panel-elevated: #142644;
+  --glow: #4978b6;
+  --neon: #5da5e5;
+  --neon-bright: #8ac4ff;
+  --silver: #cdd5e3;
+  --silver-bright: #eef3fb;
+  --silver-muted: #8ea3c4;
+  --accent-purple: #795ace;
+
+  /* Semantic UI Tokens (Dark Futuristic Default) */
+  --background: #050d1b;
+  --foreground: #e8eef8;
+  --surface: rgba(12, 26, 48, 0.72);
+  --surface-solid: #0c1a30;
+  --surface-elevated: rgba(20, 38, 68, 0.84);
+  --surface-tint: rgba(34, 57, 92, 0.55);
+  --border: rgba(93, 165, 229, 0.22);
+  --border-strong: rgba(93, 165, 229, 0.44);
+  --muted: rgba(34, 57, 92, 0.48);
+  --muted-foreground: #96abc9;
+  --primary: #5da5e5;
+  --primary-foreground: #041022;
+  --secondary: #22395c;
+  --secondary-foreground: #e8eef8;
+  --electric: #5da5e5;
+  --accent-lime: #5da5e5;
+  --accent-lime-foreground: #041022;
+  --ring: #5da5e5;
 }
 
 .dark {
-  --background: #110e1b;
-  --foreground: #f5f2fc;
-  --surface: #191427;
-  --surface-elevated: #221b35;
-  --surface-tint: #2d2547;
-  --border: #2d2545;
-  --muted: #1f1930;
-  --muted-foreground: #a69cc4;
-  --primary: #7c6ee6;
+  --bg: #050d1b;
+  --bg-deep: #030812;
+  --panel: #22395c;
+  --panel-deep: #0c1a30;
+  --panel-elevated: #142644;
+  --glow: #4978b6;
+  --neon: #5da5e5;
+  --neon-bright: #8ac4ff;
+  --silver: #cdd5e3;
+  --silver-bright: #eef3fb;
+  --silver-muted: #8ea3c4;
+  --accent-purple: #795ace;
+
+  --background: #050d1b;
+  --foreground: #e8eef8;
+  --surface: rgba(12, 26, 48, 0.72);
+  --surface-solid: #0c1a30;
+  --surface-elevated: rgba(20, 38, 68, 0.84);
+  --surface-tint: rgba(34, 57, 92, 0.55);
+  --border: rgba(93, 165, 229, 0.22);
+  --border-strong: rgba(93, 165, 229, 0.44);
+  --muted: rgba(34, 57, 92, 0.48);
+  --muted-foreground: #96abc9;
+  --primary: #5da5e5;
+  --primary-foreground: #041022;
+  --secondary: #22395c;
+  --secondary-foreground: #e8eef8;
+  --accent-lime: #5da5e5;
+  --accent-lime-foreground: #041022;
+  --ring: #5da5e5;
+}
+
+/* Optional cool-steel light mode when toggled from the header */
+html.light-theme {
+  --background: #edf3fb;
+  --foreground: #0a1628;
+  --surface: rgba(255, 255, 255, 0.84);
+  --surface-solid: #ffffff;
+  --surface-elevated: rgba(255, 255, 255, 0.94);
+  --surface-tint: rgba(93, 165, 229, 0.14);
+  --border: rgba(34, 57, 92, 0.18);
+  --border-strong: rgba(73, 120, 182, 0.42);
+  --muted: rgba(205, 213, 227, 0.52);
+  --muted-foreground: #3f5578;
+  --primary: #2d6fb8;
   --primary-foreground: #ffffff;
-  --secondary: #554985;
+  --secondary: #22395c;
   --secondary-foreground: #ffffff;
-  --accent-lime: #d5fa73;
-  --accent-lime-foreground: #15121F;
-  --ring: #8e80f5;
+  --accent-lime: #2d6fb8;
+  --accent-lime-foreground: #ffffff;
+  --ring: #4978b6;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-surface: var(--surface);
+  --color-surface-solid: var(--surface-solid);
   --color-surface-elevated: var(--surface-elevated);
   --color-surface-tint: var(--surface-tint);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-primary: var(--primary);
@@ -57,6 +115,12 @@
   --color-accent-lime: var(--accent-lime);
   --color-accent-lime-foreground: var(--accent-lime-foreground);
   --color-ring: var(--ring);
+  --color-ad-bg: var(--bg);
+  --color-ad-panel: var(--panel);
+  --color-ad-glow: var(--glow);
+  --color-ad-neon: var(--neon);
+  --color-ad-silver: var(--silver);
+  --color-ad-purple: var(--accent-purple);
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
 }
@@ -84,12 +148,161 @@ h4,
   letter-spacing: -0.02em;
 }
 
+/* Futuristic circuit dot matrix overlay */
 .studio-dot-grid {
-  background-image: radial-gradient(color-mix(in srgb, var(--foreground) 12%, transparent) 1px, transparent 1px);
-  background-size: 24px 24px;
+  background-image:
+    radial-gradient(color-mix(in srgb, var(--neon) 22%, transparent) 1px, transparent 1px),
+    linear-gradient(to right, rgba(93, 165, 229, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(93, 165, 229, 0.04) 1px, transparent 1px);
+  background-size: 28px 28px, 84px 84px, 84px 84px;
+}
+
+/* Translucent navy glass panel utility */
+.glass-panel {
+  background: linear-gradient(
+    155deg,
+    rgba(20, 39, 70, 0.72) 0%,
+    rgba(8, 19, 36, 0.78) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(93, 165, 229, 0.28);
+  box-shadow:
+    0 18px 48px -18px rgba(3, 8, 18, 0.85),
+    0 0 28px -12px rgba(93, 165, 229, 0.28),
+    inset 0 1px 0 rgba(205, 213, 227, 0.14);
+}
+
+html.light-theme .glass-panel {
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(235, 243, 253, 0.82) 100%
+  );
+  border-color: rgba(73, 120, 182, 0.28);
+  box-shadow:
+    0 18px 40px -18px rgba(5, 13, 27, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* Animated circuit-line border sweep using transform + opacity only */
+@keyframes circuit-sweep {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.circuit-border {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  padding: 1px;
+  background: rgba(93, 165, 229, 0.22);
+  box-shadow:
+    0 0 42px -12px rgba(93, 165, 229, 0.45),
+    0 24px 64px -20px rgba(2, 6, 16, 0.92);
+}
+
+.circuit-border::before {
+  content: "";
+  position: absolute;
+  inset: -60%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 255deg,
+    rgba(73, 120, 182, 0.4) 295deg,
+    rgba(138, 196, 255, 0.95) 330deg,
+    rgba(121, 90, 206, 0.65) 348deg,
+    transparent 360deg
+  );
+  animation: circuit-sweep 7s linear infinite;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.circuit-border-inner {
+  position: relative;
+  z-index: 1;
+  border-radius: calc(1.5rem - 1px);
+  background: linear-gradient(
+    160deg,
+    rgba(13, 28, 52, 0.88) 0%,
+    rgba(5, 13, 27, 0.92) 100%
+  );
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow: inset 0 1px 0 rgba(205, 213, 227, 0.14);
+}
+
+html.light-theme .circuit-border-inner {
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(235, 243, 253, 0.9) 100%
+  );
+}
+
+/* Slow Ken Burns drift for static poster & canvas container (transform only) */
+@keyframes ken-burns-drift {
+  0% {
+    transform: scale(1.03) translate3d(0%, 0%, 0);
+  }
+  50% {
+    transform: scale(1.09) translate3d(-1.4%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1.03) translate3d(0%, 0%, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: ken-burns-drift 28s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Subtle neon pulse for live status dots */
+@keyframes neon-pulse {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+.animate-neon-pulse {
+  animation: neon-pulse 2.6s ease-in-out infinite;
+}
+
+/* Neon table styling across the platform */
+table thead th {
+  color: var(--silver-muted);
+  border-bottom: 1px solid rgba(93, 165, 229, 0.18);
+}
+
+table tbody tr {
+  border-bottom: 1px solid rgba(93, 165, 229, 0.12);
+  transition: background-color 180ms ease;
+}
+
+table tbody tr:hover {
+  background-color: rgba(93, 165, 229, 0.08);
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .circuit-border::before,
+  .animate-ken-burns,
+  .animate-neon-pulse {
+    animation: none !important;
+  }
+
   *,
   *::before,
   *::after {
@@ -111,10 +324,10 @@ h4,
 }
 
 ::-webkit-scrollbar-thumb {
-  background: color-mix(in srgb, var(--secondary) 35%, transparent);
+  background: rgba(93, 165, 229, 0.28);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: color-mix(in srgb, var(--primary) 55%, transparent);
+  background: rgba(93, 165, 229, 0.55);
 }

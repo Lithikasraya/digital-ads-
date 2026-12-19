@@ -14,13 +14,13 @@ function subscribeTheme(cb: () => void) {
   };
 }
 function getThemeSnapshot(): ThemeMode {
-  if (typeof window === "undefined") return "light";
+  if (typeof window === "undefined") return "dark";
   const saved = window.localStorage.getItem("datai2i-theme") as ThemeMode | null;
   if (saved === "light" || saved === "dark") return saved;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  return "dark";
 }
 function getServerThemeSnapshot(): ThemeMode {
-  return "light";
+  return "dark";
 }
 
 interface ToastMessage {
@@ -50,12 +50,14 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");
+    document.documentElement.classList.toggle("light-theme", theme === "light");
   }, [theme]);
 
   const toggleTheme = useCallback(() => {
     const next: ThemeMode = getThemeSnapshot() === "dark" ? "light" : "dark";
     window.localStorage.setItem("datai2i-theme", next);
     document.documentElement.classList.toggle("dark", next === "dark");
+    document.documentElement.classList.toggle("light-theme", next === "light");
     themeListeners.forEach((cb) => cb());
   }, []);
 
@@ -83,7 +85,7 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 8, scale: 0.97 }}
               transition={{ duration: 0.2 }}
-              className="pointer-events-auto flex items-start gap-3 rounded-xl border border-border bg-surface/95 p-3.5 shadow-lg backdrop-blur-md"
+              className="pointer-events-auto flex items-start gap-3 rounded-xl border border-[#5DA5E5]/30 bg-[#0C1A30]/92 p-3.5 shadow-[0_14px_38px_-12px_rgba(3,8,18,0.85),0_0_24px_-12px_rgba(93,165,229,0.4)] backdrop-blur-xl"
             >
               {t.variant === "success" ? (
                 <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
@@ -94,7 +96,7 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
                   }`}
                 />
               ) : (
-                <Info className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#5DA5E5]" />
               )}
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-semibold text-foreground">{t.title}</p>
