@@ -67,17 +67,27 @@ export async function getAuthenticatedSession(): Promise<AuthSessionResult | nul
       .from("profiles")
       .select("*")
       .eq("id", user.id)
-      .single();
+      .maybeSingle();
 
-    if (profileErr || !profileRow) return null;
+    if (profileErr) {
+      console.error("[auth/session] Profile lookup failed:", {
+        code: profileErr.code,
+        message: profileErr.message,
+        userId: user.id,
+      });
+      return null;
+    }
+    if (!profileRow) return null;
     if (!profileRow.is_approved || !profileRow.is_active) return null;
 
-    const { data: deptRows } = await dbClient
+    const { data: deptRows, error: deptErr } = await dbClient
       .from("user_departments")
       .select("department_key")
       .eq("user_id", user.id);
 
-    const deptKeys = (deptRows ?? []).map((r) => r.department_key as DepartmentKey);
+    const deptKeys = deptErr
+      ? []
+      : (deptRows ?? []).map((r) => r.department_key as DepartmentKey);
 
     const mapped = mapSupabaseProfile(profileRow as Record<string, unknown>, deptKeys, null);
     if (!mapped) return null;

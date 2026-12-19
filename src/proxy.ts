@@ -6,7 +6,7 @@ import { PREVIEW_COOKIE_NAME } from "@/lib/auth/session";
 import { getPortalPathForRole } from "@/lib/auth/guards";
 import { RoleKey } from "@/types/domain";
 
-const PUBLIC_PATHS = ["/login", "/auth/setup-password", "/accept-invite"];
+const PUBLIC_PATHS = ["/login", "/signup", "/auth/setup-password", "/accept-invite"];
 
 export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
@@ -111,8 +111,8 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(loginUrl);
   }
 
-  // Authenticated user hitting root or /login -> redirect to their single authorized portal
-  if (pathname === "/" || pathname === "/login") {
+  // Authenticated user hitting root, /login, or /signup -> redirect to their single authorized portal
+  if (pathname === "/" || pathname === "/login" || pathname === "/signup") {
     const target = roleKey ? getPortalPathForRole(roleKey) : "/login";
     return NextResponse.redirect(new URL(target, request.url));
   }

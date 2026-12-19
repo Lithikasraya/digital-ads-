@@ -32,19 +32,63 @@ export async function POST(request: Request) {
       });
 
       if (authErr || !authData.user) {
-        return NextResponse.json(
-          { error: "Invalid email or password." },
-          { status: 401 }
-        );
+        const msg = authErr?.message?.toLowerCase() ?? "";
+        const errorText = msg.includes("email not confirmed")
+          ? "Your email address has not been confirmed yet. Please confirm it in Supabase Auth."
+          : msg.includes("invalid login credentials")
+          ? "Invalid email or password."
+          : authErr?.message || "Invalid email or password.";
+        return NextResponse.json({ error: errorText }, { status: 401 });
       }
 
       const { data: profile, error: profileErr } = await supabase
         .from("profiles")
-        .select("*")
+        .select("id, email, full_name, role_key, department_key, is_approved, is_active")
         .eq("id", authData.user.id)
-        .single();
+        .maybeSingle();
 
-      if (profileErr || !profile) {
+      if (profileErr) {
+        console.error("[auth/login] Profile lookup error:", {
+          code: profileErr.code,
+          message: profileErr.message,
+          userId: authData.user.id,
+        });
+        await supabase.auth.signOut();
+        if (profileErr.code === "42501") {
+          return NextResponse.json(
+            {
+              error:
+                "Database permission denied while reading your profile (42501). Run supabase/migrations/0007_incremental_safe_setup.sql in the Supabase SQL Editor to apply GRANTs and RLS policies.",
+            },
+            { status: 500 }
+          );
+        }
+        if (profileErr.code === "PGRST205") {
+          return NextResponse.json(
+            {
+              error:
+                "The profiles table is missing in Supabase (PGRST205). Run supabase/migrations/0007_incremental_safe_setup.sql in the Supabase SQL Editor.",
+            },
+            { status: 500 }
+          );
+        }
+        if (profileErr.code === "42703") {
+          return NextResponse.json(
+            {
+              error: `The profiles table is missing a required column (${profileErr.message}). Run supabase/migrations/0007_incremental_safe_setup.sql.`,
+            },
+            { status: 500 }
+          );
+        }
+        return NextResponse.json(
+          {
+            error: `Profile lookup failed (${profileErr.code || "error"}): ${profileErr.message}`,
+          },
+          { status: 500 }
+        );
+      }
+
+      if (!profile) {
         await supabase.auth.signOut();
         return NextResponse.json(
           { error: "Account profile not provisioned. Contact your Art Director administrator." },
@@ -83,13 +127,25 @@ export async function POST(request: Request) {
         );
       }
 
-      await supabase
+      // Optional audit timestamp update — do not block login if column isn't added yet
+      const { error: loginStampErr } = await supabase
         .from("profiles")
         .update({ last_login_at: new Date().toISOString() })
         .eq("id", profile.id);
+      if (
+        loginStampErr &&
+        loginStampErr.code !== "42703" &&
+        loginStampErr.code !== "PGRST204"
+      ) {
+        console.warn("[auth/login] Could not update last_login_at:", loginStampErr.message);
+      }
 
       const redirectTo = getPortalPathForRole(normalizedRole);
-      return NextResponse.json({ redirectTo, roleKey: normalizedRole });
+      return NextResponse.json({
+        redirectTo,
+        roleKey: normalizedRole,
+        departmentKey: profile.department_key ?? null,
+      });
     }
 
     // Development Preview Mode (server-validated against preview database)
