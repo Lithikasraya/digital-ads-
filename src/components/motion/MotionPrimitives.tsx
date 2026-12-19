@@ -96,21 +96,19 @@ export function CountUpStat({
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.4 });
   const reduced = useReducedMotion();
-  const [display, setDisplay] = useState(reduced ? value : 0);
+  const [display, setDisplay] = useState(0);
 
   useEffect(() => {
     if (!inView || reduced) {
-      setDisplay(value);
       return;
     }
     let raf = 0;
     const start = performance.now();
-    const startVal = 0;
 
     function tick(now: number) {
       const progress = Math.min((now - start) / (duration * 1000), 1);
       const eased = 1 - Math.pow(1 - progress, 3);
-      setDisplay(Math.round(startVal + (value - startVal) * eased));
+      setDisplay(Math.round(value * eased));
       if (progress < 1) {
         raf = window.requestAnimationFrame(tick);
       }
@@ -122,7 +120,7 @@ export function CountUpStat({
 
   return (
     <span ref={ref} className={className}>
-      {display}
+      {reduced ? value : display}
       {suffix}
     </span>
   );
