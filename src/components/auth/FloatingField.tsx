@@ -49,8 +49,14 @@ export function FloatingField({
         disabled={disabled}
         minLength={minLength}
         placeholder=" "
+        style={{
+          backgroundColor: focused ? "rgba(10, 25, 50, 0.72)" : "rgba(10, 25, 50, 0.55)",
+          color: "#E6EEF9",
+          borderColor: focused ? "#5DA5E5" : "rgba(93, 165, 229, 0.35)",
+          colorScheme: "dark",
+        }}
         className={cn(
-          "floating-input peer h-14 w-full rounded-xl pt-6 pb-1.5 text-sm outline-none transition-all duration-200 backdrop-blur-md",
+          "floating-input peer h-14 w-full rounded-xl border pt-6 pb-1.5 text-sm outline-none transition-all duration-200 backdrop-blur-md",
           icon ? "pl-11" : "pl-4",
           allowPasswordToggle ? "pr-12" : "pr-4",
           "disabled:cursor-not-allowed disabled:opacity-55"
@@ -61,7 +67,7 @@ export function FloatingField({
         <span
           className={cn(
             "pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 transition-colors duration-200",
-            focused ? "text-[#8AC4FF]" : "text-[#8EA3C4]"
+            focused ? "text-[#8AC4FF]" : "text-[#8FA3BF]"
           )}
         >
           {icon}
@@ -83,7 +89,7 @@ export function FloatingField({
           type="button"
           onClick={() => setShowPassword((v) => !v)}
           disabled={disabled}
-          className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-[#8EA3C4] transition-colors hover:bg-[#5DA5E5]/15 hover:text-[#E6EEF9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5DA5E5] cursor-pointer"
+          className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-[#8FA3BF] transition-colors hover:bg-[#5DA5E5]/15 hover:text-[#E6EEF9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5DA5E5] cursor-pointer"
           aria-label={showPassword ? "Hide password" : "Show password"}
         >
           {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}

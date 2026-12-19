@@ -3,9 +3,10 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 
+// Tune frame playback speed here (frames per second)
+const TARGET_FPS = 6;
 const FRAME_DIR = "/media/frames/video-1797654179628_ec7f7466-jpg-frames";
 const FRAME_COUNT = 20;
-const TARGET_FPS = 12;
 
 function getFrameUrl(index: number): string {
   const num = String(index + 1).padStart(3, "0");
@@ -41,30 +42,33 @@ function drawCover(
   ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
 }
 
+function isAuthRoute(pathname: string | null): boolean {
+  if (!pathname) return false;
+  return (
+    pathname === "/login" ||
+    pathname === "/signup" ||
+    pathname.startsWith("/auth")
+  );
+}
+
 /**
- * Full-screen animated holographic ad-tech background.
- * Mounted once in RootLayout at position: fixed; inset: 0; z-index: 0; pointer-events: none.
- * Page content sits above it in a relative z-10 wrapper.
- *
- * - Plays 20 JPG frames on <canvas> at ~12 fps in a ping-pong loop with cross-fading.
- * - Draws frame 1 immediately and begins animating as frames preload.
- * - StrictMode safe: cancels rAF and guards callbacks cleanly on unmount/remount.
- * - Falls back to static poster on mobile (<768px) and prefers-reduced-motion.
- * - Pauses automatically when the tab is hidden.
+ * Background layer mounted once in RootLayout at fixed inset-0 z-0 pointer-events-none.
+ * - On AUTH pages (/login, /signup, /auth/*): plays the 20 JPG frames on <canvas>
+ *   in a calm ping-pong loop with smooth cross-fades (~6 fps, steady framing).
+ *   Mobile (<768px) and prefers-reduced-motion show the static poster only.
+ * - On ALL OTHER pages: does NOT preload or play frames — renders a static deep-navy
+ *   glow background with radial neon-blue corner blooms and a faint dot grid.
  */
 export function BackgroundScene() {
   const pathname = usePathname();
+  const isAuth = isAuthRoute(pathname);
+
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const framesRef = useRef<HTMLImageElement[]>([]);
   const [hasFirstFrame, setHasFirstFrame] = useState(false);
   const [animationReady, setAnimationReady] = useState(false);
 
-  const isAuthPage =
-    pathname === "/login" ||
-    pathname === "/signup" ||
-    pathname?.startsWith("/auth");
-
-  // Ping-pong sequence: 0,1,...,19,18,...,1 (length 38, seamless loop)
+  // Ping-pong sequence: 0,1,...,19,18,...,1 (seamless, no jump)
   const sequence = useMemo(() => {
     const seq: number[] = [];
     for (let i = 0; i < FRAME_COUNT; i++) seq.push(i);
@@ -72,19 +76,16 @@ export function BackgroundScene() {
     return seq;
   }, []);
 
-  // Keep central hub prominently framed in the visible viewport
   const focalX = 0.5;
   const focalY = 0.48;
 
-  // Preload frames (desktop + motion enabled only)
+  // Preload frames ONLY on auth pages (desktop + motion allowed)
   useEffect(() => {
-    if (typeof window === "undefined") return;
+    if (!isAuth || typeof window === "undefined") return;
 
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const isMobile = window.matchMedia("(max-width: 767px)").matches;
-    if (prefersReduced || isMobile) {
-      return;
-    }
+    if (prefersReduced || isMobile) return;
 
     let cancelled = false;
     let settledCount = 0;
@@ -97,19 +98,13 @@ export function BackgroundScene() {
       img.onload = () => {
         if (cancelled) return;
         settledCount++;
-        if (i === 0) {
-          setHasFirstFrame(true);
-        }
-        if (settledCount >= 2) {
-          setAnimationReady(true);
-        }
+        if (i === 0) setHasFirstFrame(true);
+        if (settledCount >= 2) setAnimationReady(true);
       };
       img.onerror = () => {
         if (cancelled) return;
         settledCount++;
-        if (settledCount === FRAME_COUNT) {
-          setAnimationReady(true);
-        }
+        if (settledCount === FRAME_COUNT) setAnimationReady(true);
       };
       img.src = getFrameUrl(i);
       images[i] = img;
@@ -118,11 +113,11 @@ export function BackgroundScene() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [isAuth]);
 
-  // Drive DPR-aware canvas draw & ping-pong animation loop (StrictMode safe)
+  // Drive DPR-aware canvas draw & calm ping-pong loop ONLY on auth pages
   useEffect(() => {
-    if (!hasFirstFrame && !animationReady) return;
+    if (!isAuth || (!hasFirstFrame && !animationReady)) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d", { alpha: false });
@@ -149,7 +144,6 @@ export function BackgroundScene() {
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
 
-      // Immediately repaint frame 0 (or current frame) after resize
       const first = framesRef.current[0];
       if (first && first.complete && first.naturalWidth > 0) {
         ctx.globalAlpha = 1;
@@ -183,7 +177,6 @@ export function BackgroundScene() {
 
       const cw = canvas.width;
       const ch = canvas.height;
-
       const loadedCount = framesRef.current.filter(
         (img) => img && img.complete && img.naturalWidth > 0
       ).length;
@@ -246,64 +239,72 @@ export function BackgroundScene() {
       window.removeEventListener("resize", resize);
       document.removeEventListener("visibilitychange", handleVisibility);
     };
-  }, [hasFirstFrame, animationReady, focalX, focalY, sequence]);
+  }, [isAuth, hasFirstFrame, animationReady, focalX, focalY, sequence]);
 
+  // Non-auth pages: pure static deep-navy glow background (zero animation, zero frame loads)
+  if (!isAuth) {
+    return (
+      <div
+        aria-hidden
+        className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#050D1B]"
+      >
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse 55% 42% at 12% 8%, rgba(73,120,182,0.22) 0%, transparent 70%), radial-gradient(ellipse 52% 45% at 88% 92%, rgba(93,165,229,0.16) 0%, transparent 72%), radial-gradient(ellipse 46% 32% at 50% 0%, rgba(93,165,229,0.12) 0%, transparent 65%), radial-gradient(ellipse 36% 28% at 82% 20%, rgba(121,90,206,0.08) 0%, transparent 70%)",
+          }}
+        />
+        <div className="studio-dot-grid absolute inset-0 opacity-20" />
+      </div>
+    );
+  }
+
+  // Auth pages: calm, bright, steady animated holographic hub shifted left of the card
   return (
     <div
       aria-hidden
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#050D1B]"
     >
-      {/* Frame Layer with slow Ken Burns drift; center-left hub framing on desktop auth */}
-      <div
-        className={
-          isAuthPage
-            ? "absolute inset-0 transition-transform duration-700 ease-out lg:-translate-x-[6%]"
-            : "absolute inset-0 transition-transform duration-700 ease-out"
-        }
-      >
-        <div className="animate-ken-burns absolute inset-0 h-full w-full">
-          {/* Instant static poster (also serves mobile <768px & prefers-reduced-motion) */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={getFrameUrl(0)}
-            alt=""
-            className="h-full w-full object-cover transition-opacity duration-500"
-            style={{
-              objectPosition: isAuthPage ? "48% 48%" : "50% 48%",
-              opacity: animationReady ? 0 : 1,
-            }}
-          />
+      {/* Steady frame layer — centered in the visible left area beside the right card */}
+      <div className="absolute inset-0 lg:-translate-x-[12%]">
+        {/* Static poster (also used on mobile <768px & prefers-reduced-motion) */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={getFrameUrl(0)}
+          alt=""
+          className="h-full w-full object-cover transition-opacity duration-500"
+          style={{
+            objectPosition: "50% 48%",
+            opacity: animationReady ? 0 : 1,
+          }}
+        />
 
-          {/* Animated cross-fading ping-pong frame canvas */}
-          <canvas
-            ref={canvasRef}
-            className="absolute inset-0 h-full w-full transition-opacity duration-500"
-            style={{ opacity: animationReady || hasFirstFrame ? 1 : 0 }}
-          />
-        </div>
+        {/* Calm cross-fading ping-pong frame canvas */}
+        <canvas
+          ref={canvasRef}
+          className="absolute inset-0 h-full w-full transition-opacity duration-500"
+          style={{ opacity: animationReady || hasFirstFrame ? 1 : 0 }}
+        />
       </div>
 
-      {/* Semi-transparent dark navy gradient overlay (0.45 -> 0.75) so the hub stays vivid */}
-      <div
-        className="absolute inset-0 transition-opacity duration-500"
-        style={{
-          background: isAuthPage
-            ? "linear-gradient(105deg, rgba(5,13,27,0.45) 0%, rgba(5,13,27,0.48) 46%, rgba(5,13,27,0.75) 100%)"
-            : "linear-gradient(180deg, rgba(5,13,27,0.58) 0%, rgba(5,13,27,0.52) 48%, rgba(5,13,27,0.74) 100%)",
-        }}
-      />
-
-      {/* Soft edge vignette */}
+      {/* Light navy gradient overlay (0.15 -> 0.35 over hub, slightly darker behind right card) */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse at 44% 48%, transparent 28%, rgba(5,13,27,0.58) 78%, rgba(3,8,18,0.82) 100%)",
+            "linear-gradient(100deg, rgba(5,13,27,0.15) 0%, rgba(5,13,27,0.22) 48%, rgba(5,13,27,0.35) 68%, rgba(5,13,27,0.68) 100%)",
         }}
       />
 
-      {/* Faint architectural circuit dot grid */}
-      <div className="studio-dot-grid absolute inset-0 opacity-20" />
+      {/* Gentle edge vignette so hub remains vivid & sharp */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse at 38% 48%, transparent 38%, rgba(5,13,27,0.42) 82%, rgba(3,8,18,0.72) 100%)",
+        }}
+      />
     </div>
   );
 }

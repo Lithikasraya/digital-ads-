@@ -43,7 +43,7 @@ export function SignupForm({ supabaseReady }: SignupFormProps) {
       return;
     }
     if (!cleanEmail || !cleanEmail.includes("@")) {
-      setError("Please enter a valid work email address.");
+      setError("Please enter a valid email address.");
       return;
     }
     if (password.length < 8) {
@@ -56,9 +56,7 @@ export function SignupForm({ supabaseReady }: SignupFormProps) {
     }
 
     if (!supabaseReady) {
-      setError(
-        "Supabase Auth is not configured in .env.local. Ask your Art Director for a preview account."
-      );
+      setError("Supabase Auth is not configured in .env.local.");
       return;
     }
 
@@ -75,9 +73,7 @@ export function SignupForm({ supabaseReady }: SignupFormProps) {
         email: cleanEmail,
         password,
         options: {
-          data: {
-            full_name: cleanName,
-          },
+          data: { full_name: cleanName },
           emailRedirectTo: `${window.location.origin}/login`,
         },
       });
@@ -90,11 +86,11 @@ export function SignupForm({ supabaseReady }: SignupFormProps) {
 
       if (data.user && !data.session) {
         setSuccess(
-          "Account created! Please check your email to confirm your address. Once confirmed, an Art Director must approve and assign your workspace profile before you can sign in."
+          "Account created. Check your email to confirm your address before signing in."
         );
       } else {
         setSuccess(
-          "Account registered. Because DATAI2I is an invite-controlled workspace, an Art Director must approve and provision your role before you can enter the portal."
+          "Account registered. An Art Director must approve your profile before portal access."
         );
       }
       setPassword("");
@@ -108,99 +104,69 @@ export function SignupForm({ supabaseReady }: SignupFormProps) {
 
   return (
     <motion.div
-      initial={{ opacity: 0, x: 26, scale: 0.98 }}
+      initial={{ opacity: 0, x: 24, scale: 0.985 }}
       animate={{ opacity: 1, x: 0, scale: 1 }}
       transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      className="w-full max-w-[452px]"
+      className="w-full max-w-[420px]"
     >
       <div className="circuit-border">
         <div className="circuit-border-inner p-7 sm:p-8">
           <div className="mb-6 space-y-4">
             <DataI2ILogo />
-            <div>
-              <h1 className="font-display text-2xl font-bold tracking-tight text-[#EEF3FB]">
-                Request Workspace Access
-              </h1>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#96ABC9]">
-                Register your DATAI2I credentials. Your Art Director administrator will approve
-                and assign your department access.
-              </p>
-            </div>
+            <h1 className="font-display text-2xl font-bold tracking-tight text-[#E6EEF9]">
+              Create account
+            </h1>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.28, delay: 0.08 }}
-            >
-              <FloatingField
-                id="signup-name"
-                label="Full Name"
-                autoComplete="name"
-                value={fullName}
-                onChange={setFullName}
-                disabled={loading}
-                required
-                icon={<User className="h-4 w-4" />}
-              />
-            </motion.div>
+            <FloatingField
+              id="signup-name"
+              label="Full name"
+              autoComplete="name"
+              value={fullName}
+              onChange={setFullName}
+              disabled={loading}
+              required
+              icon={<User className="h-4 w-4" />}
+            />
 
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.28, delay: 0.14 }}
-            >
-              <FloatingField
-                id="signup-email"
-                label="Work Email"
-                type="email"
-                autoComplete="email"
-                value={email}
-                onChange={setEmail}
-                disabled={loading}
-                required
-                icon={<Mail className="h-4 w-4" />}
-              />
-            </motion.div>
+            <FloatingField
+              id="signup-email"
+              label="Email"
+              type="email"
+              autoComplete="email"
+              value={email}
+              onChange={setEmail}
+              disabled={loading}
+              required
+              icon={<Mail className="h-4 w-4" />}
+            />
 
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.28, delay: 0.2 }}
-            >
-              <FloatingField
-                id="signup-password"
-                label="Password (min 8 chars)"
-                value={password}
-                onChange={setPassword}
-                autoComplete="new-password"
-                disabled={loading}
-                required
-                minLength={8}
-                allowPasswordToggle
-                icon={<Lock className="h-4 w-4" />}
-              />
-            </motion.div>
+            <FloatingField
+              id="signup-password"
+              label="Password"
+              value={password}
+              onChange={setPassword}
+              autoComplete="new-password"
+              disabled={loading}
+              required
+              minLength={8}
+              allowPasswordToggle
+              icon={<Lock className="h-4 w-4" />}
+            />
 
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.28, delay: 0.25 }}
-            >
-              <FloatingField
-                id="signup-confirm"
-                label="Confirm Password"
-                value={confirm}
-                onChange={setConfirm}
-                autoComplete="new-password"
-                disabled={loading}
-                required
-                minLength={8}
-                allowPasswordToggle
-                icon={<Lock className="h-4 w-4" />}
-              />
-            </motion.div>
+            <FloatingField
+              id="signup-confirm"
+              label="Confirm password"
+              value={confirm}
+              onChange={setConfirm}
+              autoComplete="new-password"
+              disabled={loading}
+              required
+              minLength={8}
+              allowPasswordToggle
+              icon={<Lock className="h-4 w-4" />}
+            />
 
             {error && (
               <div
@@ -225,9 +191,9 @@ export function SignupForm({ supabaseReady }: SignupFormProps) {
             <button
               type="submit"
               disabled={loading}
-              className="group flex h-12 w-full items-center justify-between rounded-xl bg-gradient-to-r from-[#2D6FB8] via-[#4978B6] to-[#5DA5E5] px-4 text-sm font-semibold text-white shadow-[0_10px_28px_-10px_rgba(93,165,229,0.65)] ring-1 ring-inset ring-white/25 transition-all hover:shadow-[0_14px_34px_-8px_rgba(93,165,229,0.85)] hover:brightness-110 active:scale-[0.985] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
+              className="group flex h-12 w-full items-center justify-between rounded-xl bg-gradient-to-r from-[#4978B6] to-[#5DA5E5] px-4 text-sm font-semibold text-white shadow-[0_8px_26px_-8px_rgba(93,165,229,0.6)] ring-1 ring-inset ring-white/20 transition-all hover:shadow-[0_12px_34px_-6px_rgba(93,165,229,0.85)] hover:brightness-110 active:scale-[0.985] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
             >
-              <span>{loading ? "Creating account..." : "Create Account"}</span>
+              <span>{loading ? "Creating..." : "Create Account"}</span>
               {loading ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
               ) : (
@@ -235,11 +201,11 @@ export function SignupForm({ supabaseReady }: SignupFormProps) {
               )}
             </button>
 
-            <p className="pt-1 text-center text-[11px] text-[#96ABC9]">
-              Already approved?{" "}
+            <p className="pt-1 text-center text-xs text-[#8FA3BF]">
+              Already have an account?{" "}
               <Link
                 href="/login"
-                className="font-medium text-[#8AC4FF] transition-colors hover:text-white hover:underline"
+                className="font-medium text-[#8AC4FF] underline-offset-4 transition-colors hover:text-white hover:underline"
               >
                 Sign in
               </Link>

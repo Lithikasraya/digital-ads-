@@ -41,7 +41,7 @@ export function LoginForm({ previewMode, readiness = null }: LoginFormProps) {
 
     const cleanEmail = email.trim().toLowerCase();
     if (!cleanEmail || !cleanEmail.includes("@")) {
-      setError("Please enter a valid work email address.");
+      setError("Please enter a valid email address.");
       return;
     }
     if (password.length < 6) {
@@ -62,7 +62,7 @@ export function LoginForm({ previewMode, readiness = null }: LoginFormProps) {
         setLoading(false);
         return;
       }
-      setSuccess("Authentication verified. Launching workspace...");
+      setSuccess("Signed in. Redirecting...");
       router.replace(data.redirectTo);
       router.refresh();
     } catch {
@@ -79,7 +79,7 @@ export function LoginForm({ previewMode, readiness = null }: LoginFormProps) {
 
     const cleanEmail = email.trim().toLowerCase();
     if (!cleanEmail || !cleanEmail.includes("@")) {
-      setError("Please enter the email address associated with your account.");
+      setError("Please enter your email address.");
       return;
     }
 
@@ -87,9 +87,7 @@ export function LoginForm({ previewMode, readiness = null }: LoginFormProps) {
     try {
       const supabase = createSupabaseBrowserClient();
       if (!supabase) {
-        setError(
-          "Password reset emails are available when Supabase Auth is configured."
-        );
+        setError("Password reset is available when Supabase Auth is configured.");
         setLoading(false);
         return;
       }
@@ -99,9 +97,7 @@ export function LoginForm({ previewMode, readiness = null }: LoginFormProps) {
       if (resetErr) {
         setError(resetErr.message || "Could not send password reset email.");
       } else {
-        setSuccess(
-          "If an account exists for that email, a password reset link has been sent. Open the link to choose a new password."
-        );
+        setSuccess("If an account exists for that email, a reset link has been sent.");
       }
     } catch {
       setError("Network error while requesting password reset.");
@@ -112,51 +108,31 @@ export function LoginForm({ previewMode, readiness = null }: LoginFormProps) {
 
   return (
     <motion.div
-      initial={{ opacity: 0, x: 28, scale: 0.985 }}
+      initial={{ opacity: 0, x: 24, scale: 0.985 }}
       animate={{ opacity: 1, x: 0, scale: 1 }}
-      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-      className="w-full max-w-[452px] space-y-4"
+      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+      className="w-full max-w-[420px] space-y-4"
     >
       <div className="circuit-border">
         <div className="circuit-border-inner p-7 sm:p-8">
-          {/* Header & Brand */}
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.32, delay: 0.08 }}
-            className="mb-6 space-y-4"
-          >
-            <div className="flex items-center justify-between gap-2">
-              <DataI2ILogo />
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#5DA5E5]/35 bg-[#5DA5E5]/10 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.12em] text-[#8AC4FF]">
-                <span className="animate-neon-pulse h-1.5 w-1.5 rounded-full bg-[#5DA5E5]" />
-                Live OS
-              </span>
-            </div>
+          {/* Logo & Short Heading Only */}
+          <div className="mb-6 space-y-4">
+            <DataI2ILogo />
+            <h1 className="font-display text-2xl font-bold tracking-tight text-[#E6EEF9]">
+              {mode === "signin" ? "Sign in" : "Reset password"}
+            </h1>
+          </div>
 
-            <div>
-              <h1 className="font-display text-2xl font-bold tracking-tight text-[#EEF3FB]">
-                {mode === "signin" ? "Access Command Hub" : "Reset Your Password"}
-              </h1>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#96ABC9]">
-                {mode === "signin"
-                  ? "Orchestrate omnichannel digital ad campaigns, creative production, and live approvals from one workspace."
-                  : "Enter your work email and we will send you a secure Supabase recovery link."}
-              </p>
-            </div>
-          </motion.div>
-
-          {/* Forms */}
           {mode === "signin" ? (
             <form onSubmit={handleSignIn} className="space-y-4">
               <motion.div
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3, delay: 0.14 }}
+                transition={{ duration: 0.28, delay: 0.08 }}
               >
                 <FloatingField
                   id="login-email"
-                  label="Work Email"
+                  label="Email"
                   type="email"
                   autoComplete="email"
                   value={email}
@@ -168,9 +144,9 @@ export function LoginForm({ previewMode, readiness = null }: LoginFormProps) {
               </motion.div>
 
               <motion.div
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3, delay: 0.2 }}
+                transition={{ duration: 0.28, delay: 0.14 }}
               >
                 <FloatingField
                   id="login-password"
@@ -189,7 +165,7 @@ export function LoginForm({ previewMode, readiness = null }: LoginFormProps) {
               <motion.div
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.26, delay: 0.24 }}
+                transition={{ duration: 0.24, delay: 0.18 }}
                 className="flex items-center justify-between gap-4 pt-0.5 text-xs font-medium leading-none"
               >
                 <button
@@ -214,7 +190,7 @@ export function LoginForm({ previewMode, readiness = null }: LoginFormProps) {
               {error && (
                 <div
                   role="alert"
-                  className="flex items-start gap-2.5 rounded-xl border border-rose-400/40 bg-rose-950/55 px-3.5 py-2.5 text-xs text-rose-100 backdrop-blur-md"
+                  className="flex items-start gap-2.5 rounded-xl border border-rose-400/40 bg-rose-950/55 px-3.5 py-2.5 text-xs text-rose-100"
                 >
                   <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-300" />
                   <span>{error}</span>
@@ -224,7 +200,7 @@ export function LoginForm({ previewMode, readiness = null }: LoginFormProps) {
               {success && (
                 <div
                   role="status"
-                  className="flex items-start gap-2.5 rounded-xl border border-emerald-400/40 bg-emerald-950/50 px-3.5 py-2.5 text-xs text-emerald-100 backdrop-blur-md"
+                  className="flex items-start gap-2.5 rounded-xl border border-emerald-400/40 bg-emerald-950/50 px-3.5 py-2.5 text-xs text-emerald-100"
                 >
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300" />
                   <span>{success}</span>
@@ -232,15 +208,15 @@ export function LoginForm({ previewMode, readiness = null }: LoginFormProps) {
               )}
 
               <motion.div
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3, delay: 0.28 }}
+                transition={{ duration: 0.28, delay: 0.22 }}
               >
                 <MagneticButton
                   type="submit"
                   disabled={loading}
                   strength={0.12}
-                  className="group relative flex h-12 w-full items-center justify-between rounded-xl bg-gradient-to-r from-[#2D6FB8] via-[#4978B6] to-[#5DA5E5] px-4 text-sm font-semibold text-white shadow-[0_10px_28px_-10px_rgba(93,165,229,0.65)] ring-1 ring-inset ring-white/25 transition-all duration-200 hover:shadow-[0_14px_34px_-8px_rgba(93,165,229,0.85)] hover:brightness-110 active:scale-[0.985] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
+                  className="group flex h-12 w-full items-center justify-between rounded-xl bg-gradient-to-r from-[#4978B6] to-[#5DA5E5] px-4 text-sm font-semibold text-white shadow-[0_8px_26px_-8px_rgba(93,165,229,0.6)] ring-1 ring-inset ring-white/20 transition-all duration-200 hover:shadow-[0_12px_34px_-6px_rgba(93,165,229,0.85)] hover:brightness-110 active:scale-[0.985] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
                 >
                   <span>{loading ? "Signing in..." : "Sign In"}</span>
                   {loading ? (
@@ -251,11 +227,11 @@ export function LoginForm({ previewMode, readiness = null }: LoginFormProps) {
                 </MagneticButton>
               </motion.div>
 
-              <p className="pt-1 text-center text-[11px] text-[#96ABC9]">
-                Need an account?{" "}
+              <p className="pt-1 text-center text-xs text-[#8FA3BF]">
+                Don&apos;t have an account?{" "}
                 <Link
                   href="/signup"
-                  className="font-medium text-[#8AC4FF] transition-colors hover:text-white hover:underline"
+                  className="font-medium text-[#8AC4FF] underline-offset-4 transition-colors hover:text-white hover:underline"
                 >
                   Create account
                 </Link>
@@ -265,7 +241,7 @@ export function LoginForm({ previewMode, readiness = null }: LoginFormProps) {
             <form onSubmit={handleForgotPassword} className="space-y-4">
               <FloatingField
                 id="forgot-email"
-                label="Work Email"
+                label="Email"
                 type="email"
                 autoComplete="email"
                 value={email}
@@ -298,9 +274,9 @@ export function LoginForm({ previewMode, readiness = null }: LoginFormProps) {
               <button
                 type="submit"
                 disabled={loading}
-                className="flex h-12 w-full items-center justify-between rounded-xl bg-gradient-to-r from-[#2D6FB8] via-[#4978B6] to-[#5DA5E5] px-4 text-sm font-semibold text-white shadow-[0_10px_28px_-10px_rgba(93,165,229,0.65)] ring-1 ring-inset ring-white/25 transition-all hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
+                className="flex h-12 w-full items-center justify-between rounded-xl bg-gradient-to-r from-[#4978B6] to-[#5DA5E5] px-4 text-sm font-semibold text-white shadow-[0_8px_26px_-8px_rgba(93,165,229,0.6)] ring-1 ring-inset ring-white/20 transition-all hover:shadow-[0_12px_34px_-6px_rgba(93,165,229,0.85)] hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
               >
-                <span>{loading ? "Sending link..." : "Send Reset Link"}</span>
+                <span>{loading ? "Sending..." : "Send Reset Link"}</span>
                 {loading ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
                 ) : (
@@ -308,25 +284,27 @@ export function LoginForm({ previewMode, readiness = null }: LoginFormProps) {
                 )}
               </button>
 
-              <button
-                type="button"
-                onClick={() => {
-                  setError(null);
-                  setSuccess(null);
-                  setMode("signin");
-                }}
-                className="w-full text-center text-[11px] text-[#96ABC9] transition-colors hover:text-[#EEF3FB] cursor-pointer"
-              >
-                Back to Sign In
-              </button>
+              <p className="pt-1 text-center text-xs">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setError(null);
+                    setSuccess(null);
+                    setMode("signin");
+                  }}
+                  className="font-medium text-[#8FA3BF] transition-colors hover:text-[#E6EEF9] cursor-pointer"
+                >
+                  Back to sign in
+                </button>
+              </p>
             </form>
           )}
         </div>
       </div>
 
-      {/* Preserved Supabase Schema Readiness Banner */}
+      {/* Preserved Supabase Schema Readiness Banner (only shown when schema/perms incomplete) */}
       {readiness && readiness.status !== "ready" && readiness.status !== "not_configured" && (
-        <div className="rounded-2xl border border-amber-400/40 bg-[#1A160B]/85 p-4 text-xs text-amber-100 shadow-lg backdrop-blur-xl">
+        <div className="rounded-2xl border border-amber-400/40 bg-[#1A160B]/88 p-4 text-xs text-amber-100 shadow-lg backdrop-blur-xl">
           <p className="font-semibold text-amber-200">
             {readiness.status === "permission_denied"
               ? "Supabase Connected — Permissions & Schema Update Required"
@@ -343,7 +321,7 @@ export function LoginForm({ previewMode, readiness = null }: LoginFormProps) {
             <p className="mt-1.5 font-mono text-[10px] opacity-80">{readiness.errorMessage}</p>
           )}
           {readiness.permissionErrors.length > 0 && (
-            <div className="mt-2 rounded-xl border border-amber-400/20 bg-[#050D1B]/70 p-2.5 text-[11px]">
+            <div className="mt-2 rounded-xl border border-amber-400/20 bg-[#050D1B]/75 p-2.5 text-[11px]">
               <p className="font-medium text-amber-200">Permission errors:</p>
               <p className="mt-0.5 font-mono text-[10px] leading-relaxed">
                 {readiness.permissionErrors
@@ -353,7 +331,7 @@ export function LoginForm({ previewMode, readiness = null }: LoginFormProps) {
             </div>
           )}
           {readiness.missingColumns.length > 0 && (
-            <div className="mt-2 rounded-xl border border-amber-400/20 bg-[#050D1B]/70 p-2.5 text-[11px]">
+            <div className="mt-2 rounded-xl border border-amber-400/20 bg-[#050D1B]/75 p-2.5 text-[11px]">
               <p className="font-medium text-amber-200">Missing columns on existing tables:</p>
               <ul className="mt-0.5 space-y-0.5 font-mono text-[10px] leading-relaxed">
                 {readiness.missingColumns.map((item) => (
@@ -365,7 +343,7 @@ export function LoginForm({ previewMode, readiness = null }: LoginFormProps) {
             </div>
           )}
           {readiness.missingTables.length > 0 && (
-            <div className="mt-2 max-h-24 overflow-y-auto rounded-xl border border-amber-400/20 bg-[#050D1B]/70 p-2.5 text-[11px]">
+            <div className="mt-2 max-h-24 overflow-y-auto rounded-xl border border-amber-400/20 bg-[#050D1B]/75 p-2.5 text-[11px]">
               <p className="font-medium text-amber-200">
                 Missing tables ({readiness.missingTables.length}):
               </p>
@@ -384,16 +362,9 @@ export function LoginForm({ previewMode, readiness = null }: LoginFormProps) {
 
       {/* Preserved Development Preview Mode Banner */}
       {previewMode && (
-        <div className="rounded-2xl border border-[#5DA5E5]/35 bg-[#0C1A30]/85 p-4 text-xs text-[#CDD5E3] shadow-lg backdrop-blur-xl">
-          <p className="font-semibold text-[#8AC4FF]">
-            Development Preview Mode Active
-          </p>
-          <p className="mt-1 text-[11px] leading-relaxed text-[#96ABC9]">
-            <code>NEXT_PUBLIC_SUPABASE_URL</code> and <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code>{" "}
-            are not configured in <code>.env.local</code>. Authentication runs against the local
-            preview store until Supabase credentials are provided.
-          </p>
-          <div className="mt-2.5 grid grid-cols-1 gap-1 rounded-xl border border-[#5DA5E5]/20 bg-[#050D1B]/80 p-2.5 font-mono text-[11px] text-[#CDD5E3]">
+        <div className="rounded-2xl border border-[#5DA5E5]/35 bg-[#0B1830]/88 p-4 text-xs text-[#CDD5E3] shadow-lg backdrop-blur-xl">
+          <p className="font-semibold text-[#8AC4FF]">Development Preview Mode</p>
+          <div className="mt-2 grid grid-cols-1 gap-1 rounded-xl border border-[#5DA5E5]/20 bg-[#050D1B]/80 p-2.5 font-mono text-[11px] text-[#CDD5E3]">
             <div>Art Director: director@gmail.com</div>
             <div>Team (Content): arjun@datai2i.com</div>
             <div>Team (Web Dev): meera@datai2i.com</div>
