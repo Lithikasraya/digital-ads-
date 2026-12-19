@@ -18,9 +18,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning className="dark h-full antialiased">
-      <body className="min-h-full bg-background text-foreground selection:bg-[#5DA5E5]/30 selection:text-white">
+      <body className="relative min-h-full text-foreground selection:bg-[#5DA5E5]/30 selection:text-white">
         <BackgroundScene />
-        <AppProviders>{children}</AppProviders>
+        <div className="relative z-10 min-h-screen">
+          <AppProviders>{children}</AppProviders>
+        </div>
       </body>
     </html>
   );
