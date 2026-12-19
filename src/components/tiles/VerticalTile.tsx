@@ -125,7 +125,7 @@ export function VerticalTile({
           : undefined
       }
       className={cn(
-        "group relative flex aspect-[5/6] w-full flex-col justify-between overflow-hidden rounded-3xl border bg-[#0C1A30]/76 p-4 shadow-[0_14px_38px_-14px_rgba(3,8,18,0.82),inset_0_1px_0_rgba(205,213,227,0.12)] backdrop-blur-2xl transition-all duration-300 select-none hover:bg-[#112442]/82 hover:shadow-[0_22px_48px_-14px_rgba(3,8,18,0.9),0_0_30px_-10px_rgba(93,165,229,0.42)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5DA5E5]",
+        "glow-card group relative flex aspect-[5/6] w-full flex-col justify-between overflow-hidden rounded-3xl p-4 select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5DA5E5]",
         interactive && onClick && "cursor-pointer",
         accentBorder,
         className

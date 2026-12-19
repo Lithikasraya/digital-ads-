@@ -17,6 +17,7 @@ import {
   Briefcase,
 } from "lucide-react";
 import { AppShell } from "@/components/layout/AppShell";
+import { GlowCard } from "@/components/ui/glow-card";
 import { CountUpStat, ScrollReveal } from "@/components/motion/MotionPrimitives";
 import { ProjectTileCard } from "@/components/projects/ProjectTileCard";
 import {
@@ -456,24 +457,24 @@ export function ArtDirectorProjectsClient({
             </div>
 
             <ScrollReveal className="mb-7 grid w-full max-w-xl grid-cols-3 gap-3">
-              <div className="glass-panel rounded-2xl px-4 py-3 text-center">
-                <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#96ABC9]">
+              <GlowCard className="px-4 py-3 text-center">
+                <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#8FA3BF]">
                   Projects
                 </p>
-                <p className="mt-1 font-display text-2xl font-bold text-[#EEF3FB]">
+                <p className="mt-1 font-display text-2xl font-bold text-[#E6EEF9]">
                   <CountUpStat value={projects.length} />
                 </p>
-              </div>
-              <div className="glass-panel rounded-2xl px-4 py-3 text-center">
-                <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#96ABC9]">
+              </GlowCard>
+              <GlowCard className="px-4 py-3 text-center">
+                <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#8FA3BF]">
                   Clients
                 </p>
                 <p className="mt-1 font-display text-2xl font-bold text-[#8AC4FF]">
                   <CountUpStat value={clients.length} />
                 </p>
-              </div>
-              <div className="glass-panel rounded-2xl px-4 py-3 text-center">
-                <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#96ABC9]">
+              </GlowCard>
+              <GlowCard className="px-4 py-3 text-center">
+                <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#8FA3BF]">
                   Pending
                 </p>
                 <p className="mt-1 font-display text-2xl font-bold text-[#CBB8FF]">
@@ -485,7 +486,7 @@ export function ArtDirectorProjectsClient({
                     }
                   />
                 </p>
-              </div>
+              </GlowCard>
             </ScrollReveal>
 
             <motion.div
