@@ -207,7 +207,7 @@ export function SignupForm({ supabaseReady }: SignupFormProps) {
                 href="/login"
                 className="font-medium text-[#8AC4FF] underline-offset-4 transition-colors hover:text-white hover:underline"
               >
-                Sign in
+                Login
               </Link>
             </p>
           </form>

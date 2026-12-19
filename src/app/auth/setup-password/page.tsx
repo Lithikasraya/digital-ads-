@@ -159,7 +159,7 @@ function SetupPasswordInner() {
                 href="/login"
                 className="font-medium text-[#8AC4FF] underline-offset-4 transition-colors hover:text-white hover:underline"
               >
-                Back to sign in
+                Back to login
               </Link>
             </p>
           </form>

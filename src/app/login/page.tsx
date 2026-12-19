@@ -1,9 +1,14 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getAuthenticatedSession } from "@/lib/auth/session";
 import { getPortalPathForRole } from "@/lib/auth/guards";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { checkSupabaseReadiness } from "@/lib/supabase/readiness";
 import { LoginForm } from "@/components/auth/LoginForm";
+
+export const metadata: Metadata = {
+  title: "Login — Digital Ads",
+};
 
 export default async function LoginPage() {
   const session = await getAuthenticatedSession();

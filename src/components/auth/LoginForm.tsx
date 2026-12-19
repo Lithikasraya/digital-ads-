@@ -58,7 +58,7 @@ export function LoginForm({ previewMode, readiness = null }: LoginFormProps) {
       });
       const data = (await res.json()) as { redirectTo?: string; error?: string };
       if (!res.ok || !data.redirectTo) {
-        setError(data.error || "Unable to sign in. Please check your credentials.");
+        setError(data.error || "Unable to login. Please check your credentials.");
         setLoading(false);
         return;
       }
@@ -119,7 +119,7 @@ export function LoginForm({ previewMode, readiness = null }: LoginFormProps) {
           <div className="mb-6 space-y-4">
             <DataI2ILogo />
             <h1 className="font-display text-2xl font-bold tracking-tight text-[#E6EEF9]">
-              {mode === "signin" ? "Sign in" : "Reset password"}
+              {mode === "signin" ? "Login" : "Reset password"}
             </h1>
           </div>
 
@@ -218,7 +218,7 @@ export function LoginForm({ previewMode, readiness = null }: LoginFormProps) {
                   strength={0.12}
                   className="group flex h-12 w-full items-center justify-between rounded-xl bg-gradient-to-r from-[#4978B6] to-[#5DA5E5] px-4 text-sm font-semibold text-white shadow-[0_8px_26px_-8px_rgba(93,165,229,0.6)] ring-1 ring-inset ring-white/20 transition-all duration-200 hover:shadow-[0_12px_34px_-6px_rgba(93,165,229,0.85)] hover:brightness-110 active:scale-[0.985] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
                 >
-                  <span>{loading ? "Signing in..." : "Sign In"}</span>
+                  <span>{loading ? "Logging in..." : "Login"}</span>
                   {loading ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
                   ) : (
@@ -294,7 +294,7 @@ export function LoginForm({ previewMode, readiness = null }: LoginFormProps) {
                   }}
                   className="font-medium text-[#8FA3BF] transition-colors hover:text-[#E6EEF9] cursor-pointer"
                 >
-                  Back to sign in
+                  Back to login
                 </button>
               </p>
             </form>
