@@ -316,6 +316,68 @@ table tbody tr:hover {
   }
 }
 
+/* Dark-glass floating label inputs + Chrome autofill override */
+.floating-input {
+  background: rgba(10, 25, 50, 0.55);
+  border: 1px solid rgba(93, 165, 229, 0.35);
+  color: #e6eef9;
+  caret-color: #8ac4ff;
+}
+
+.floating-input:hover:not(:disabled) {
+  border-color: rgba(93, 165, 229, 0.58);
+}
+
+.floating-input:focus {
+  border-color: #5da5e5;
+  background: rgba(10, 25, 50, 0.72);
+  box-shadow:
+    0 0 0 3px rgba(93, 165, 229, 0.22),
+    0 0 24px -6px rgba(93, 165, 229, 0.65);
+}
+
+.floating-input:-webkit-autofill,
+.floating-input:-webkit-autofill:hover,
+.floating-input:-webkit-autofill:focus,
+.floating-input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px rgba(10, 25, 50, 0.92) inset !important;
+  box-shadow: 0 0 0 1000px rgba(10, 25, 50, 0.92) inset !important;
+  -webkit-text-fill-color: #e6eef9 !important;
+  caret-color: #e6eef9 !important;
+  border-color: rgba(93, 165, 229, 0.5) !important;
+  transition: background-color 9999s ease-out 0s, color 9999s ease-out 0s;
+}
+
+.floating-label {
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.8125rem;
+  line-height: 1;
+  color: #96abc9;
+  letter-spacing: 0.01em;
+}
+
+.floating-input:focus ~ .floating-label,
+.floating-input:not(:placeholder-shown) ~ .floating-label,
+.floating-input:-webkit-autofill ~ .floating-label {
+  top: 0.55rem;
+  transform: translateY(0);
+  font-size: 0.625rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #8ac4ff;
+}
+
+/* Global autofill protection for standard dark inputs */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px rgba(10, 25, 50, 0.9) inset !important;
+  -webkit-text-fill-color: #e6eef9 !important;
+  transition: background-color 9999s ease-out 0s;
+}
+
 /* Subtle custom scrollbars */
 ::-webkit-scrollbar {
   width: 6px;

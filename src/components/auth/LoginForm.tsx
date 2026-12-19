@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { DataI2ILogo } from "@/components/brand/DataI2ILogo";
 import { FloatingField } from "@/components/auth/FloatingField";
+import { MagneticButton } from "@/components/motion/MotionPrimitives";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import type { SupabaseReadinessReport } from "@/lib/supabase/readiness";
 
@@ -111,10 +112,10 @@ export function LoginForm({ previewMode, readiness = null }: LoginFormProps) {
 
   return (
     <motion.div
-      initial={{ opacity: 0, x: 26, scale: 0.98 }}
+      initial={{ opacity: 0, x: 28, scale: 0.985 }}
       animate={{ opacity: 1, x: 0, scale: 1 }}
-      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      className="w-full max-w-[420px] space-y-4"
+      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+      className="w-full max-w-[452px] space-y-4"
     >
       <div className="circuit-border">
         <div className="circuit-border-inner p-7 sm:p-8">
@@ -189,7 +190,7 @@ export function LoginForm({ previewMode, readiness = null }: LoginFormProps) {
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.26, delay: 0.24 }}
-                className="flex items-center justify-between text-[11px]"
+                className="flex items-center justify-between gap-4 pt-0.5 text-xs font-medium leading-none"
               >
                 <button
                   type="button"
@@ -198,13 +199,13 @@ export function LoginForm({ previewMode, readiness = null }: LoginFormProps) {
                     setSuccess(null);
                     setMode("forgot");
                   }}
-                  className="text-[#8AC4FF] transition-colors hover:text-white hover:underline cursor-pointer"
+                  className="text-[#8AC4FF] underline-offset-4 transition-colors hover:text-white hover:underline cursor-pointer"
                 >
                   Forgot password?
                 </button>
                 <Link
                   href="/auth/setup-password"
-                  className="text-[#96ABC9] transition-colors hover:text-[#EEF3FB]"
+                  className="text-[#CDD5E3] underline-offset-4 transition-colors hover:text-white hover:underline"
                 >
                   Activate invite
                 </Link>
@@ -235,9 +236,10 @@ export function LoginForm({ previewMode, readiness = null }: LoginFormProps) {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3, delay: 0.28 }}
               >
-                <button
+                <MagneticButton
                   type="submit"
                   disabled={loading}
+                  strength={0.12}
                   className="group relative flex h-12 w-full items-center justify-between rounded-xl bg-gradient-to-r from-[#2D6FB8] via-[#4978B6] to-[#5DA5E5] px-4 text-sm font-semibold text-white shadow-[0_10px_28px_-10px_rgba(93,165,229,0.65)] ring-1 ring-inset ring-white/25 transition-all duration-200 hover:shadow-[0_14px_34px_-8px_rgba(93,165,229,0.85)] hover:brightness-110 active:scale-[0.985] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
                 >
                   <span>{loading ? "Signing in..." : "Sign In"}</span>
@@ -246,7 +248,7 @@ export function LoginForm({ previewMode, readiness = null }: LoginFormProps) {
                   ) : (
                     <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
                   )}
-                </button>
+                </MagneticButton>
               </motion.div>
 
               <p className="pt-1 text-center text-[11px] text-[#96ABC9]">
