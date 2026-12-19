@@ -581,7 +581,7 @@ export function ProjectWorkspaceClient({
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.28 }}
-        className="relative mb-7 overflow-hidden rounded-3xl border border-border/80 bg-surface/85 p-5 shadow-xl shadow-[#3E346F]/5 backdrop-blur-2xl sm:p-6 dark:bg-[#1A1529]/85 dark:shadow-black/35"
+        className="relative mb-7 overflow-hidden rounded-3xl border border-border/80 bg-surface/85 p-5 shadow-xl shadow-[#22395C]/5 backdrop-blur-2xl sm:p-6 dark:bg-[#1A1529]/85 dark:shadow-black/35"
       >
         {/* Subtle top ambient optical glow */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -593,7 +593,7 @@ export function ProjectWorkspaceClient({
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 bg-gradient-to-br from-surface/95 via-surface/85 to-surface/90 dark:from-[#15121F]/92 dark:via-[#1B162C]/85 dark:to-[#15121F]/95"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-br from-surface/95 via-surface/85 to-surface/90 dark:from-[#050D1B]/92 dark:via-[#1B162C]/85 dark:to-[#050D1B]/95"
         />
 
         <div className="relative z-10 space-y-5">
@@ -635,7 +635,7 @@ export function ProjectWorkspaceClient({
                   </Button>
                 )}
               {project.ownerId && (
-                <div className="inline-flex items-center gap-2 rounded-full border border-[#592CE5]/30 bg-surface/80 px-3 py-1 text-xs font-semibold text-foreground shadow-2xs backdrop-blur-md dark:border-[#EADFFF]/20 dark:bg-[#15121F]/80">
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#5DA5E5]/30 bg-surface/80 px-3 py-1 text-xs font-semibold text-foreground shadow-2xs backdrop-blur-md dark:border-[#CDD5E3]/20 dark:bg-[#050D1B]/80">
                   <Avatar
                     name={project.owner?.fullName || "Team Member"}
                     src={project.owner?.avatarUrl}
@@ -665,7 +665,7 @@ export function ProjectWorkspaceClient({
             <motion.div
               initial={{ opacity: 0, scale: 0.97 }}
               animate={{ opacity: 1, scale: 1 }}
-              className="flex items-center gap-2 rounded-2xl border border-[#D5FA73] bg-[#D5FA73]/25 px-4 py-2.5 text-xs font-semibold text-[#15121F] dark:text-[#D5FA73]"
+              className="flex items-center gap-2 rounded-2xl border border-[#8AC4FF] bg-[#8AC4FF]/25 px-4 py-2.5 text-xs font-semibold text-[#050D1B] dark:text-[#8AC4FF]"
             >
               <CheckCircle2 className="h-4 w-4" />
               Ownership confirmed! Production Workspace and Submission controls are now unlocked for you.
@@ -718,7 +718,7 @@ export function ProjectWorkspaceClient({
                       className="h-20 w-20 rounded-2xl border border-border bg-surface/90 object-cover shadow-md"
                     />
                   ) : (
-                    <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-border bg-surface/85 text-foreground shadow-md backdrop-blur-md dark:bg-[#15121F]/75">
+                    <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-border bg-surface/85 text-foreground shadow-md backdrop-blur-md dark:bg-[#050D1B]/75">
                       <Briefcase className="h-8 w-8" />
                     </div>
                   )
@@ -750,7 +750,7 @@ export function ProjectWorkspaceClient({
                   </Badge>
                 }
                 visual={
-                  <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[#592CE5]/40 bg-surface/85 text-[#592CE5] shadow-md backdrop-blur-md dark:bg-[#15121F]/75 dark:text-[#EADFFF]">
+                  <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[#5DA5E5]/40 bg-surface/85 text-[#5DA5E5] shadow-md backdrop-blur-md dark:bg-[#050D1B]/75 dark:text-[#CDD5E3]">
                     <Layers className="h-8 w-8" />
                   </div>
                 }
@@ -781,7 +781,7 @@ export function ProjectWorkspaceClient({
                   </Badge>
                 }
                 visual={
-                  <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[#D5FA73]/60 bg-surface/85 text-[#15121F] shadow-md backdrop-blur-md dark:bg-[#15121F]/75 dark:text-[#D5FA73]">
+                  <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[#8AC4FF]/60 bg-surface/85 text-[#050D1B] shadow-md backdrop-blur-md dark:bg-[#050D1B]/75 dark:text-[#8AC4FF]">
                     <ShieldCheck className="h-8 w-8" />
                   </div>
                 }
@@ -967,7 +967,7 @@ export function ProjectWorkspaceClient({
                           href={client.website}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1 text-[#592CE5] hover:underline dark:text-[#EADFFF]"
+                          className="inline-flex items-center gap-1 text-[#5DA5E5] hover:underline dark:text-[#CDD5E3]"
                         >
                           <Globe className="h-3 w-3" />
                           Visit Website
@@ -1011,7 +1011,7 @@ export function ProjectWorkspaceClient({
                             key={`${f.url}-${idx}`}
                             type="button"
                             onClick={() => setBrandPreviewFile(f)}
-                            className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface px-3 py-1.5 hover:border-[#592CE5]/50"
+                            className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface px-3 py-1.5 hover:border-[#5DA5E5]/50"
                           >
                             <ImageIcon className="h-3.5 w-3.5" />
                             <span className="max-w-44 truncate">{f.name}</span>
@@ -1053,9 +1053,9 @@ export function ProjectWorkspaceClient({
                   </div>
 
                   {project.isRepeatCampaign && project.reusedContext?.sourceCampaignTitle && (
-                    <div className="rounded-2xl border border-[#592CE5]/35 bg-[#592CE5]/8 p-3.5">
+                    <div className="rounded-2xl border border-[#5DA5E5]/35 bg-[#5DA5E5]/8 p-3.5">
                       <p className="flex items-center gap-1.5 font-semibold text-foreground">
-                        <History className="h-4 w-4 text-[#592CE5]" />
+                        <History className="h-4 w-4 text-[#5DA5E5]" />
                         Previous Campaign: {project.reusedContext.sourceCampaignTitle}
                       </p>
                       {project.reusedContext.reusedFeedbackSummary && (
@@ -1077,7 +1077,7 @@ export function ProjectWorkspaceClient({
                             key={`${f.url}-${idx}`}
                             type="button"
                             onClick={() => setBrandPreviewFile(f)}
-                            className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface px-3 py-1.5 hover:border-[#592CE5]/50"
+                            className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface px-3 py-1.5 hover:border-[#5DA5E5]/50"
                           >
                             <FileText className="h-3.5 w-3.5" />
                             <span className="max-w-44 truncate">{f.name}</span>
@@ -1128,10 +1128,10 @@ export function ProjectWorkspaceClient({
                     accent="indigo"
                     backgroundImage="/images/tile-production.jpg"
                     ariaLabel="Upload Content"
-                    className="border-dashed border-[#592CE5]/45 bg-[#592CE5]/5 dark:bg-[#3E346F]/20"
+                    className="border-dashed border-[#5DA5E5]/45 bg-[#5DA5E5]/5 dark:bg-[#22395C]/20"
                     topRight={<Badge variant="indigo">Upload</Badge>}
                     visual={
-                      <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[#592CE5]/40 bg-surface/85 text-[#592CE5] shadow-md backdrop-blur-md dark:bg-[#15121F]/75 dark:text-[#EADFFF]">
+                      <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[#5DA5E5]/40 bg-surface/85 text-[#5DA5E5] shadow-md backdrop-blur-md dark:bg-[#050D1B]/75 dark:text-[#CDD5E3]">
                         <Upload className="h-8 w-8" />
                       </div>
                     }
@@ -1160,7 +1160,7 @@ export function ProjectWorkspaceClient({
                     topRight={<Badge variant="indigo">Prompt · v{pr.version}</Badge>}
                     visual={
                       <div className="w-full space-y-2 rounded-2xl border border-border bg-muted/45 p-3 text-left">
-                        <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#592CE5] dark:text-[#EADFFF]">
+                        <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#5DA5E5] dark:text-[#CDD5E3]">
                           <Sparkles className="h-3.5 w-3.5" />
                           <span>{pr.aiTool}</span>
                         </div>
@@ -1213,8 +1213,8 @@ export function ProjectWorkspaceClient({
                             className="h-28 w-full rounded-2xl border border-border object-cover shadow-xs"
                           />
                         ) : vid && url ? (
-                          <div className="relative flex h-28 w-full flex-col items-center justify-center rounded-2xl border border-border bg-[#15121F] text-white">
-                            <Film className="h-9 w-9 text-[#D5FA73]" />
+                          <div className="relative flex h-28 w-full flex-col items-center justify-center rounded-2xl border border-border bg-[#050D1B] text-white">
+                            <Film className="h-9 w-9 text-[#8AC4FF]" />
                             <span className="mt-1 text-[11px] text-white/80">Play Video</span>
                           </div>
                         ) : (
@@ -1393,7 +1393,7 @@ export function ProjectWorkspaceClient({
                         onChange={(e) => setDelivExternalUrl(e.target.value)}
                         placeholder="External URL (deployment, Drive, Figma...)"
                       />
-                      <label className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-border bg-surface px-3 py-2 hover:border-[#592CE5]/50">
+                      <label className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-border bg-surface px-3 py-2 hover:border-[#5DA5E5]/50">
                         <Upload className="h-3.5 w-3.5" />
                         <span className="truncate">
                           {uploadingFile
@@ -1480,12 +1480,12 @@ export function ProjectWorkspaceClient({
                               visual={
                                 <div
                                   className={cn(
-                                    "flex h-16 w-16 items-center justify-center rounded-2xl border bg-surface/85 shadow-md backdrop-blur-md dark:bg-[#15121F]/75",
+                                    "flex h-16 w-16 items-center justify-center rounded-2xl border bg-surface/85 shadow-md backdrop-blur-md dark:bg-[#050D1B]/75",
                                     dApproved
-                                      ? "border-[#D5FA73]/60 text-[#15121F] dark:text-[#D5FA73]"
+                                      ? "border-[#8AC4FF]/60 text-[#050D1B] dark:text-[#8AC4FF]"
                                       : dRev
                                       ? "border-amber-400/50 text-amber-600 dark:text-amber-300"
-                                      : "border-[#592CE5]/35 text-[#592CE5] dark:text-[#EADFFF]"
+                                      : "border-[#5DA5E5]/35 text-[#5DA5E5] dark:text-[#CDD5E3]"
                                   )}
                                 >
                                   {dApproved ? (
@@ -1521,7 +1521,7 @@ export function ProjectWorkspaceClient({
               <div className="flex h-[500px] flex-col overflow-hidden rounded-3xl border border-border bg-muted/20 lg:col-span-5">
                 <div className="flex items-center justify-between border-b border-border/70 bg-surface/60 px-4 py-3 backdrop-blur-md">
                   <div className="flex items-center gap-2">
-                    <MessageSquare className="h-4 w-4 text-[#592CE5] dark:text-[#EADFFF]" />
+                    <MessageSquare className="h-4 w-4 text-[#5DA5E5] dark:text-[#CDD5E3]" />
                     <span className="font-heading text-sm font-semibold text-foreground">
                       Studio Chat
                     </span>
@@ -1559,7 +1559,7 @@ export function ProjectWorkspaceClient({
                             className={cn(
                               "max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed shadow-2xs",
                               mine
-                                ? "rounded-tr-xs bg-[#3E346F] text-white"
+                                ? "rounded-tr-xs bg-[#22395C] text-white"
                                 : "rounded-tl-xs border border-border bg-surface text-foreground"
                             )}
                           >
@@ -1695,7 +1695,7 @@ export function ProjectWorkspaceClient({
                     e.preventDefault();
                     void handleFileSelect(e.dataTransfer.files, "asset");
                   }}
-                  className="flex cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-muted/20 p-5 text-center hover:border-[#592CE5]/50"
+                  className="flex cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-muted/20 p-5 text-center hover:border-[#5DA5E5]/50"
                 >
                   <Upload className="mb-1.5 h-5 w-5 text-muted-foreground" />
                   <p className="font-medium text-foreground">
@@ -1818,7 +1818,7 @@ export function ProjectWorkspaceClient({
                       href={previewAsset.fileUrl || previewAsset.externalUrl || "#"}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full bg-[#3E346F] px-4 py-2 font-medium text-white hover:opacity-90"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#22395C] px-4 py-2 font-medium text-white hover:opacity-90"
                     >
                       {previewAsset.fileUrl ? (
                         <>
@@ -1890,7 +1890,7 @@ export function ProjectWorkspaceClient({
                         href={previewPrompt.outputUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1 text-[#592CE5] hover:underline"
+                        className="inline-flex items-center gap-1 text-[#5DA5E5] hover:underline"
                       >
                         <ExternalLink className="h-3.5 w-3.5" /> View Output
                       </a>
@@ -1949,7 +1949,7 @@ export function ProjectWorkspaceClient({
                 <motion.div
                   initial={{ opacity: 0, scale: 0.96 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  className="flex items-center gap-2 rounded-2xl border border-[#D5FA73] bg-[#D5FA73]/25 px-4 py-2.5 font-semibold text-[#15121F] dark:text-[#D5FA73]"
+                  className="flex items-center gap-2 rounded-2xl border border-[#8AC4FF] bg-[#8AC4FF]/25 px-4 py-2.5 font-semibold text-[#050D1B] dark:text-[#8AC4FF]"
                 >
                   <CheckCircle2 className="h-4 w-4" />
                   Deliverable approved!
@@ -2096,7 +2096,7 @@ export function ProjectWorkspaceClient({
                   href={brandPreviewFile.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#3E346F] px-4 py-2 font-medium text-white"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#22395C] px-4 py-2 font-medium text-white"
                 >
                   <Download className="h-3.5 w-3.5" /> Open / Download
                 </a>

@@ -3,21 +3,21 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 cursor-pointer",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5DA5E5]/60 disabled:pointer-events-none disabled:opacity-50 cursor-pointer",
   {
     variants: {
       variant: {
         default:
-          "bg-gradient-to-b from-[#493D82] to-[#3E346F] text-white shadow-sm shadow-[#3E346F]/20 ring-1 ring-inset ring-white/15 hover:from-[#574996] hover:to-[#493D82] active:scale-[0.985]",
+          "bg-gradient-to-r from-[#2D6FB8] via-[#4978B6] to-[#5DA5E5] text-white font-semibold shadow-[0_8px_22px_-10px_rgba(93,165,229,0.65)] ring-1 ring-inset ring-white/20 hover:shadow-[0_12px_28px_-8px_rgba(93,165,229,0.85)] hover:brightness-110 active:scale-[0.98]",
         lime:
-          "bg-[#D5FA73] text-[#15121F] font-semibold shadow-sm shadow-[#D5FA73]/25 ring-1 ring-inset ring-black/5 hover:bg-[#c8f556] active:scale-[0.985]",
+          "bg-gradient-to-r from-[#5DA5E5] to-[#8AC4FF] text-[#041022] font-semibold shadow-[0_8px_22px_-10px_rgba(138,196,255,0.65)] ring-1 ring-inset ring-white/30 hover:brightness-105 active:scale-[0.98]",
         secondary:
-          "bg-muted text-foreground hover:bg-[#EADFFF]/70 dark:hover:bg-[#2d2547]",
+          "bg-[#22395C]/70 text-[#E8EEF8] border border-[#5DA5E5]/20 hover:bg-[#22395C] hover:border-[#5DA5E5]/40",
         outline:
-          "border border-border bg-surface/90 shadow-2xs backdrop-blur-md hover:bg-muted/80 hover:border-[#592CE5]/30 text-foreground active:scale-[0.985]",
-        ghost: "hover:bg-muted text-foreground",
+          "border border-[#5DA5E5]/30 bg-[#0C1A30]/65 text-[#E8EEF8] shadow-2xs backdrop-blur-md hover:border-[#5DA5E5]/65 hover:bg-[#142644]/85 hover:shadow-[0_0_20px_-8px_rgba(93,165,229,0.45)] active:scale-[0.98]",
+        ghost: "text-[#CDD5E3] hover:bg-[#22395C]/55 hover:text-white",
         destructive:
-          "bg-rose-600 text-white shadow-sm hover:bg-rose-700 active:scale-[0.985]",
+          "bg-rose-600/90 text-white shadow-sm ring-1 ring-inset ring-rose-300/20 hover:bg-rose-600 active:scale-[0.98]",
       },
       size: {
         default: "h-9 px-4 py-2",
@@ -47,4 +47,3 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   )
 );
 Button.displayName = "Button";
-

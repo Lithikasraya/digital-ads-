@@ -8,7 +8,7 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-2xl border border-border/85 bg-surface/90 text-foreground shadow-[0_2px_10px_rgba(21,18,31,0.04)] backdrop-blur-md transition-colors dark:shadow-[0_4px_20px_rgba(0,0,0,0.25)]",
+        "rounded-2xl border border-[#5DA5E5]/24 bg-[#0C1A30]/72 text-foreground shadow-[0_12px_36px_-14px_rgba(3,8,18,0.75),inset_0_1px_0_rgba(205,213,227,0.08)] backdrop-blur-xl transition-all duration-250 hover:border-[#5DA5E5]/42 hover:shadow-[0_18px_42px_-16px_rgba(3,8,18,0.85),0_0_26px_-12px_rgba(93,165,229,0.28)]",
         className
       )}
       {...props}
@@ -31,7 +31,7 @@ export function CardTitle({
 }: React.HTMLAttributes<HTMLHeadingElement>) {
   return (
     <h3
-      className={cn("font-display text-base font-semibold tracking-tight", className)}
+      className={cn("font-display text-base font-semibold tracking-tight text-foreground", className)}
       {...props}
     />
   );
@@ -52,4 +52,3 @@ export function CardContent({
 }: React.HTMLAttributes<HTMLDivElement>) {
   return <div className={cn("p-5 pt-2", className)} {...props} />;
 }
-

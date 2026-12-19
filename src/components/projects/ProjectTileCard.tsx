@@ -66,7 +66,7 @@ export function ProjectTileCard({ project, layoutPrefix = "tile" }: ProjectTileC
         topRight={<Badge variant={badgeTone}>{statusLabel}</Badge>}
         visual={
           <div className="flex flex-col items-center justify-center gap-2">
-            <div className="relative flex items-center justify-center rounded-full bg-surface/75 p-1.5 shadow-sm backdrop-blur-md dark:bg-[#15121F]/70">
+            <div className="relative flex items-center justify-center rounded-full bg-surface/75 p-1.5 shadow-sm backdrop-blur-md dark:bg-[#050D1B]/70">
               <svg className="h-20 w-20 -rotate-90" viewBox="0 0 80 80" aria-hidden>
                 <circle
                   cx="40"
@@ -89,10 +89,10 @@ export function ProjectTileCard({ project, layoutPrefix = "tile" }: ProjectTileC
                   transition={{ duration: 0.45, ease: "easeOut" }}
                   className={cn(
                     isCompleted
-                      ? "stroke-[#95C91A] dark:stroke-[#D5FA73]"
+                      ? "stroke-[#5DA5E5] dark:stroke-[#8AC4FF]"
                       : isRevision
                       ? "stroke-amber-500"
-                      : "stroke-[#592CE5]"
+                      : "stroke-[#5DA5E5]"
                   )}
                 />
               </svg>
@@ -100,12 +100,12 @@ export function ProjectTileCard({ project, layoutPrefix = "tile" }: ProjectTileC
                 className={cn(
                   "absolute flex h-10 w-10 items-center justify-center rounded-xl border shadow-xs",
                   isCompleted
-                    ? "border-[#D5FA73]/60 bg-[#D5FA73]/25 text-[#15121F] dark:text-[#D5FA73]"
+                    ? "border-[#8AC4FF]/60 bg-[#8AC4FF]/25 text-[#050D1B] dark:text-[#8AC4FF]"
                     : isRevision
                     ? "border-amber-400/50 bg-amber-500/15 text-amber-600 dark:text-amber-300"
                     : isAvailable || isDraft
                     ? "border-border bg-muted/60 text-muted-foreground"
-                    : "border-[#592CE5]/30 bg-[#592CE5]/12 text-[#592CE5] dark:text-[#EADFFF]"
+                    : "border-[#5DA5E5]/30 bg-[#5DA5E5]/12 text-[#5DA5E5] dark:text-[#CDD5E3]"
                 )}
               >
                 {isCompleted ? (
@@ -126,10 +126,10 @@ export function ProjectTileCard({ project, layoutPrefix = "tile" }: ProjectTileC
                 className={cn(
                   "flex max-w-[220px] items-center gap-2 rounded-full border px-2.5 py-1 shadow-xs backdrop-blur-md",
                   isCompleted
-                    ? "border-[#D5FA73]/50 bg-[#D5FA73]/20 text-foreground dark:bg-[#15121F]/80 dark:text-[#D5FA73]"
+                    ? "border-[#8AC4FF]/50 bg-[#8AC4FF]/20 text-foreground dark:bg-[#050D1B]/80 dark:text-[#8AC4FF]"
                     : isRevision
-                    ? "border-amber-400/45 bg-surface/85 text-foreground dark:bg-[#15121F]/80"
-                    : "border-[#592CE5]/35 bg-surface/85 text-foreground dark:bg-[#15121F]/80"
+                    ? "border-amber-400/45 bg-surface/85 text-foreground dark:bg-[#050D1B]/80"
+                    : "border-[#5DA5E5]/35 bg-surface/85 text-foreground dark:bg-[#050D1B]/80"
                 )}
               >
                 <Avatar
@@ -143,7 +143,7 @@ export function ProjectTileCard({ project, layoutPrefix = "tile" }: ProjectTileC
                 </span>
               </div>
             ) : (
-              <span className="rounded-full border border-border/60 bg-surface/70 px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground backdrop-blur-md dark:bg-[#15121F]/65">
+              <span className="rounded-full border border-border/60 bg-surface/70 px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground backdrop-blur-md dark:bg-[#050D1B]/65">
                 Unassigned
               </span>
             )}

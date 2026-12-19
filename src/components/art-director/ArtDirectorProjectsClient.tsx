@@ -17,6 +17,7 @@ import {
   Briefcase,
 } from "lucide-react";
 import { AppShell } from "@/components/layout/AppShell";
+import { CountUpStat, ScrollReveal } from "@/components/motion/MotionPrimitives";
 import { ProjectTileCard } from "@/components/projects/ProjectTileCard";
 import {
   PreferredTrackBadges,
@@ -442,8 +443,8 @@ export function ArtDirectorProjectsClient({
             className="flex flex-1 flex-col items-center justify-center py-6"
           >
             <div className="mb-8 text-center">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#592CE5]/25 bg-surface/80 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#3E346F] shadow-2xs backdrop-blur-md dark:border-[#EADFFF]/15 dark:bg-[#191427]/80 dark:text-[#EADFFF]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#D5FA73]" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#5DA5E5]/25 bg-surface/80 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#22395C] shadow-2xs backdrop-blur-md dark:border-[#CDD5E3]/15 dark:bg-[#0C1A30]/80 dark:text-[#CDD5E3]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#8AC4FF]" />
                 Art Director Studio
               </span>
               <h1 className="mt-3 font-heading text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
@@ -453,6 +454,39 @@ export function ArtDirectorProjectsClient({
                 Manage client briefs, campaigns, reviews, and studio permissions.
               </p>
             </div>
+
+            <ScrollReveal className="mb-7 grid w-full max-w-xl grid-cols-3 gap-3">
+              <div className="glass-panel rounded-2xl px-4 py-3 text-center">
+                <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#96ABC9]">
+                  Projects
+                </p>
+                <p className="mt-1 font-display text-2xl font-bold text-[#EEF3FB]">
+                  <CountUpStat value={projects.length} />
+                </p>
+              </div>
+              <div className="glass-panel rounded-2xl px-4 py-3 text-center">
+                <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#96ABC9]">
+                  Clients
+                </p>
+                <p className="mt-1 font-display text-2xl font-bold text-[#8AC4FF]">
+                  <CountUpStat value={clients.length} />
+                </p>
+              </div>
+              <div className="glass-panel rounded-2xl px-4 py-3 text-center">
+                <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#96ABC9]">
+                  Pending
+                </p>
+                <p className="mt-1 font-display text-2xl font-bold text-[#CBB8FF]">
+                  <CountUpStat
+                    value={
+                      projects.filter(
+                        (p) => p.status === "submitted" || p.status === "art_director_review"
+                      ).length
+                    }
+                  />
+                </p>
+              </div>
+            </ScrollReveal>
 
             <motion.div
               variants={TILE_STAGGER_CONTAINER}
@@ -469,7 +503,7 @@ export function ArtDirectorProjectsClient({
                   ariaLabel="Open Projects Workspace"
                   topRight={<Badge variant="indigo">{projects.length} Total</Badge>}
                   visual={
-                    <div className="flex h-20 w-20 items-center justify-center rounded-3xl border border-[#592CE5]/40 bg-surface/80 text-[#592CE5] shadow-md backdrop-blur-md dark:bg-[#15121F]/70 dark:text-[#EADFFF]">
+                    <div className="flex h-20 w-20 items-center justify-center rounded-3xl border border-[#5DA5E5]/40 bg-surface/80 text-[#5DA5E5] shadow-md backdrop-blur-md dark:bg-[#050D1B]/70 dark:text-[#CDD5E3]">
                       <FolderKanban className="h-9 w-9" />
                     </div>
                   }
@@ -495,7 +529,7 @@ export function ArtDirectorProjectsClient({
                   ariaLabel="Open Role Assignment"
                   topRight={<Badge variant="lime">{profiles.length} Members</Badge>}
                   visual={
-                    <div className="flex h-20 w-20 items-center justify-center rounded-3xl border border-[#D5FA73]/60 bg-surface/80 text-[#15121F] shadow-md backdrop-blur-md dark:bg-[#15121F]/70 dark:text-[#D5FA73]">
+                    <div className="flex h-20 w-20 items-center justify-center rounded-3xl border border-[#8AC4FF]/60 bg-surface/80 text-[#050D1B] shadow-md backdrop-blur-md dark:bg-[#050D1B]/70 dark:text-[#8AC4FF]">
                       <Users className="h-9 w-9" />
                     </div>
                   }
@@ -524,7 +558,7 @@ export function ArtDirectorProjectsClient({
             <motion.section
               whileHover={{ y: -2 }}
               transition={{ duration: 0.22 }}
-              className="group relative overflow-hidden rounded-3xl border border-[#592CE5]/30 bg-surface/90 shadow-xl shadow-[#3E346F]/8 ring-1 ring-inset ring-white/45 backdrop-blur-2xl dark:border-[#EADFFF]/15 dark:bg-[#191427]/90 dark:ring-white/8 dark:shadow-black/45"
+              className="group relative overflow-hidden rounded-3xl border border-[#5DA5E5]/30 bg-surface/90 shadow-xl shadow-[#22395C]/8 ring-1 ring-inset ring-white/45 backdrop-blur-2xl dark:border-[#CDD5E3]/15 dark:bg-[#0C1A30]/90 dark:ring-white/8 dark:shadow-black/45"
             >
               {/* Atmospheric studio backdrop */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -536,7 +570,7 @@ export function ArtDirectorProjectsClient({
               />
               <div
                 aria-hidden
-                className="pointer-events-none absolute inset-0 bg-gradient-to-r from-surface/95 via-surface/85 to-surface/65 dark:from-[#15121F]/95 dark:via-[#15121F]/85 dark:to-[#15121F]/60"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-r from-surface/95 via-surface/85 to-surface/65 dark:from-[#050D1B]/95 dark:via-[#050D1B]/85 dark:to-[#050D1B]/60"
               />
 
               <div className="relative z-10 p-6 sm:p-8 space-y-6">
@@ -550,7 +584,7 @@ export function ArtDirectorProjectsClient({
                         className="h-14 w-14 shrink-0 rounded-2xl border border-border object-cover shadow-sm"
                       />
                     ) : (
-                      <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#592CE5]/40 bg-[#592CE5]/15 text-[#592CE5] shadow-sm backdrop-blur-md dark:text-[#EADFFF]">
+                      <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#5DA5E5]/40 bg-[#5DA5E5]/15 text-[#5DA5E5] shadow-sm backdrop-blur-md dark:text-[#CDD5E3]">
                         {selectedClient ? (
                           <Briefcase className="h-7 w-7" />
                         ) : (
@@ -559,7 +593,7 @@ export function ArtDirectorProjectsClient({
                       </div>
                     )}
                     <div className="space-y-1.5">
-                      <div className="inline-flex items-center gap-2 rounded-full border border-[#592CE5]/30 bg-[#592CE5]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#3E346F] dark:text-[#EADFFF]">
+                      <div className="inline-flex items-center gap-2 rounded-full border border-[#5DA5E5]/30 bg-[#5DA5E5]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#22395C] dark:text-[#CDD5E3]">
                         {selectedClient ? (
                           <>
                             <span>Client Projects</span>
@@ -595,7 +629,7 @@ export function ArtDirectorProjectsClient({
                           setModalOpen(true);
                           void handleSelectRepeatClient(selectedClient.id);
                         }}
-                        className="rounded-full px-6 shadow-md shadow-[#3E346F]/20"
+                        className="rounded-full px-6 shadow-md shadow-[#22395C]/20"
                       >
                         <Plus className="mr-2 h-4 w-4" />
                         New Campaign for {selectedClient.businessName}
@@ -609,7 +643,7 @@ export function ArtDirectorProjectsClient({
                             setCreateMode("new");
                             setModalOpen(true);
                           }}
-                          className="rounded-full px-6 shadow-md shadow-[#3E346F]/20"
+                          className="rounded-full px-6 shadow-md shadow-[#22395C]/20"
                         >
                           <Plus className="mr-2 h-4 w-4" />
                           Create New Project
@@ -643,7 +677,7 @@ export function ArtDirectorProjectsClient({
                         className={cn(
                           "rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
                           filter === f.key
-                            ? "border-[#3E346F] bg-[#3E346F] text-white shadow-2xs"
+                            ? "border-[#22395C] bg-[#22395C] text-white shadow-2xs"
                             : "border-border bg-surface/75 text-muted-foreground hover:bg-muted hover:text-foreground"
                         )}
                       >
@@ -853,7 +887,7 @@ export function ArtDirectorProjectsClient({
                 className={cn(
                   "flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors",
                   createMode === "new"
-                    ? "bg-[#3E346F] text-white"
+                    ? "bg-[#22395C] text-white"
                     : "bg-muted text-muted-foreground hover:text-foreground"
                 )}
               >
@@ -866,7 +900,7 @@ export function ArtDirectorProjectsClient({
                 className={cn(
                   "flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors",
                   createMode === "repeat"
-                    ? "bg-[#3E346F] text-white"
+                    ? "bg-[#22395C] text-white"
                     : "bg-muted text-muted-foreground hover:text-foreground"
                 )}
               >
@@ -1209,7 +1243,7 @@ export function ArtDirectorProjectsClient({
                                       className={cn(
                                         "flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px]",
                                         picked
-                                          ? "border-[#3E346F] bg-[#3E346F] text-white"
+                                          ? "border-[#22395C] bg-[#22395C] text-white"
                                           : "border-border bg-surface text-foreground"
                                       )}
                                     >
@@ -1242,7 +1276,7 @@ export function ArtDirectorProjectsClient({
                                       className={cn(
                                         "flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px]",
                                         picked
-                                          ? "border-[#3E346F] bg-[#3E346F] text-white"
+                                          ? "border-[#22395C] bg-[#22395C] text-white"
                                           : "border-border bg-surface text-foreground"
                                       )}
                                     >

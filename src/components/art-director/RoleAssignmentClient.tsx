@@ -249,10 +249,10 @@ export function RoleAssignmentGallery({
             accent="indigo"
             backgroundImage="/images/tile-roles.jpg"
             ariaLabel="Add Member"
-            className="border-dashed border-[#592CE5]/45 bg-[#592CE5]/5 dark:bg-[#3E346F]/20"
+            className="border-dashed border-[#5DA5E5]/45 bg-[#5DA5E5]/5 dark:bg-[#22395C]/20"
             topRight={<Badge variant="indigo">Invite</Badge>}
             visual={
-              <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[#592CE5]/40 bg-surface/85 text-[#592CE5] shadow-md backdrop-blur-md dark:bg-[#15121F]/75 dark:text-[#EADFFF]">
+              <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[#5DA5E5]/40 bg-surface/85 text-[#5DA5E5] shadow-md backdrop-blur-md dark:bg-[#050D1B]/75 dark:text-[#CDD5E3]">
                 <UserPlus className="h-8 w-8" />
               </div>
             }
@@ -432,7 +432,7 @@ export function RoleAssignmentGallery({
                         onClick={() => toggleDept(dk, departmentKeys, setDepartmentKeys)}
                         className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
                           active
-                            ? "border-[#3E346F] bg-[#3E346F] text-white"
+                            ? "border-[#22395C] bg-[#22395C] text-white"
                             : "border-border bg-muted/40 text-muted-foreground"
                         }`}
                       >
@@ -549,7 +549,7 @@ export function RoleAssignmentGallery({
                             onClick={() => toggleDept(dk, editDepts, setEditDepts)}
                             className={`rounded-full border px-3 py-1 text-xs font-medium ${
                               active
-                                ? "border-[#3E346F] bg-[#3E346F] text-white"
+                                ? "border-[#22395C] bg-[#22395C] text-white"
                                 : "border-border bg-muted/40 text-muted-foreground"
                             }`}
                           >

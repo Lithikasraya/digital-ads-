@@ -29,7 +29,7 @@ export function Avatar({ name, src, size = "md", className }: AvatarProps) {
   return (
     <div
       className={cn(
-        "inline-flex items-center justify-center rounded-full bg-[#3E346F] text-[#EADFFF] font-semibold shrink-0 border border-[#554985]/30",
+        "inline-flex items-center justify-center rounded-full bg-[#22395C] text-[#CDD5E3] font-semibold shrink-0 border border-[#554985]/30",
         dims,
         className
       )}
@@ -56,8 +56,8 @@ export function ProgressBar({
         className={cn(
           "h-full rounded-full transition-all duration-300",
           lime || clamped === 100
-            ? "bg-[#D5FA73]"
-            : "bg-gradient-to-r from-[#3E346F] to-[#554985] dark:from-[#6d5fd4] dark:to-[#9b8ff5]"
+            ? "bg-[#8AC4FF]"
+            : "bg-gradient-to-r from-[#22395C] to-[#554985] dark:from-[#6d5fd4] dark:to-[#9b8ff5]"
         )}
         style={{ width: `${clamped}%` }}
       />

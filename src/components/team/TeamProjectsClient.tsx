@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Briefcase, FolderKanban, Search } from "lucide-react";
 import { AppShell } from "@/components/layout/AppShell";
+import { CountUpStat, ScrollReveal } from "@/components/motion/MotionPrimitives";
 import { ProjectTileCard } from "@/components/projects/ProjectTileCard";
 import {
   LIVING_SPRING,
@@ -95,8 +96,8 @@ export function TeamProjectsClient({
             className="flex flex-1 flex-col items-center justify-center py-6"
           >
             <div className="mb-8 text-center">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#592CE5]/25 bg-surface/80 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#3E346F] shadow-2xs backdrop-blur-md dark:border-[#EADFFF]/15 dark:bg-[#191427]/80 dark:text-[#EADFFF]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#D5FA73]" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#5DA5E5]/25 bg-surface/80 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#22395C] shadow-2xs backdrop-blur-md dark:border-[#CDD5E3]/15 dark:bg-[#0C1A30]/80 dark:text-[#CDD5E3]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#8AC4FF]" />
                 Team Studio
               </span>
               <h1 className="mt-3 font-heading text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
@@ -106,6 +107,35 @@ export function TeamProjectsClient({
                 Pick up available client briefs or jump right back into your active builds.
               </p>
             </div>
+
+            <ScrollReveal className="mb-7 grid w-full max-w-xl grid-cols-3 gap-3">
+              <div className="glass-panel rounded-2xl px-4 py-3 text-center">
+                <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#96ABC9]">
+                  Published
+                </p>
+                <p className="mt-1 font-display text-2xl font-bold text-[#EEF3FB]">
+                  <CountUpStat value={projects.length} />
+                </p>
+              </div>
+              <div className="glass-panel rounded-2xl px-4 py-3 text-center">
+                <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#96ABC9]">
+                  Assigned
+                </p>
+                <p className="mt-1 font-display text-2xl font-bold text-[#8AC4FF]">
+                  <CountUpStat value={assignedProjects.length} />
+                </p>
+              </div>
+              <div className="glass-panel rounded-2xl px-4 py-3 text-center">
+                <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#96ABC9]">
+                  Available
+                </p>
+                <p className="mt-1 font-display text-2xl font-bold text-[#CBB8FF]">
+                  <CountUpStat
+                    value={projects.filter((p) => p.status === "available" && !p.ownerId).length}
+                  />
+                </p>
+              </div>
+            </ScrollReveal>
 
             <motion.div
               variants={TILE_STAGGER_CONTAINER}
@@ -122,7 +152,7 @@ export function TeamProjectsClient({
                   ariaLabel="Open All Projects"
                   topRight={<Badge variant="indigo">{projects.length} Total</Badge>}
                   visual={
-                    <div className="flex h-20 w-20 items-center justify-center rounded-3xl border border-[#592CE5]/40 bg-surface/80 text-[#592CE5] shadow-md backdrop-blur-md dark:bg-[#15121F]/70 dark:text-[#EADFFF]">
+                    <div className="flex h-20 w-20 items-center justify-center rounded-3xl border border-[#5DA5E5]/40 bg-surface/80 text-[#5DA5E5] shadow-md backdrop-blur-md dark:bg-[#050D1B]/70 dark:text-[#CDD5E3]">
                       <FolderKanban className="h-9 w-9" />
                     </div>
                   }
@@ -148,7 +178,7 @@ export function TeamProjectsClient({
                   ariaLabel="Open Assigned Projects"
                   topRight={<Badge variant="lime">{assignedProjects.length} Active</Badge>}
                   visual={
-                    <div className="flex h-20 w-20 items-center justify-center rounded-3xl border border-[#D5FA73]/60 bg-surface/80 text-[#15121F] shadow-md backdrop-blur-md dark:bg-[#15121F]/70 dark:text-[#D5FA73]">
+                    <div className="flex h-20 w-20 items-center justify-center rounded-3xl border border-[#8AC4FF]/60 bg-surface/80 text-[#050D1B] shadow-md backdrop-blur-md dark:bg-[#050D1B]/70 dark:text-[#8AC4FF]">
                       <Briefcase className="h-9 w-9" />
                     </div>
                   }

@@ -81,19 +81,19 @@ export function VerticalTile({
 
   const accentBorder =
     accent === "lime"
-      ? "hover:border-[#D5FA73]/70 border-[#D5FA73]/40"
+      ? "hover:border-[#8AC4FF]/80 border-[#5DA5E5]/45"
       : accent === "amber"
-      ? "hover:border-amber-400/70 border-amber-400/40"
+      ? "hover:border-amber-400/75 border-amber-400/35"
       : accent === "indigo"
-      ? "hover:border-[#592CE5]/55 dark:hover:border-[#EADFFF]/40 border-border"
-      : "hover:border-border/90 border-border";
+      ? "hover:border-[#5DA5E5]/75 border-[#5DA5E5]/28"
+      : "hover:border-[#5DA5E5]/45 border-[#5DA5E5]/20";
 
   const accentGlow =
     accent === "lime"
-      ? "from-[#D5FA73]/18 via-transparent to-transparent"
+      ? "from-[#5DA5E5]/24 via-[#795ACE]/10 to-transparent"
       : accent === "amber"
-      ? "from-amber-400/15 via-transparent to-transparent"
-      : "from-[#592CE5]/16 via-[#3E346F]/8 to-transparent dark:from-[#592CE5]/25 dark:via-[#3E346F]/14";
+      ? "from-amber-400/18 via-transparent to-transparent"
+      : "from-[#5DA5E5]/20 via-[#22395C]/18 to-transparent";
 
   return (
     <motion.div
@@ -125,7 +125,7 @@ export function VerticalTile({
           : undefined
       }
       className={cn(
-        "group relative flex aspect-[5/6] w-full flex-col justify-between overflow-hidden rounded-3xl border bg-surface/90 p-4 shadow-[0_6px_24px_-8px_rgba(21,18,31,0.08)] ring-1 ring-inset ring-white/50 backdrop-blur-2xl transition-all duration-300 select-none hover:shadow-[0_18px_38px_-14px_rgba(62,52,111,0.22)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#592CE5] dark:bg-[#191427]/90 dark:ring-white/8 dark:shadow-[0_12px_32px_-12px_rgba(0,0,0,0.55)] dark:hover:shadow-[0_20px_42px_-12px_rgba(89,44,229,0.28)]",
+        "group relative flex aspect-[5/6] w-full flex-col justify-between overflow-hidden rounded-3xl border bg-[#0C1A30]/76 p-4 shadow-[0_14px_38px_-14px_rgba(3,8,18,0.82),inset_0_1px_0_rgba(205,213,227,0.12)] backdrop-blur-2xl transition-all duration-300 select-none hover:bg-[#112442]/82 hover:shadow-[0_22px_48px_-14px_rgba(3,8,18,0.9),0_0_30px_-10px_rgba(93,165,229,0.42)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5DA5E5]",
         interactive && onClick && "cursor-pointer",
         accentBorder,
         className
@@ -148,7 +148,7 @@ export function VerticalTile({
           />
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-surface via-surface/80 to-surface/25 dark:from-[#130F1F] dark:via-[#151122]/78 dark:to-[#130F1F]/25"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-surface via-surface/80 to-surface/25 dark:from-[#050D1B] dark:via-[#050D1B]/78 dark:to-[#050D1B]/25"
           />
         </>
       )}

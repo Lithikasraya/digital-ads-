@@ -130,19 +130,9 @@ export function AppShell({
   const homeHref = ROLE_META[user.roleKey]?.portalPath ?? "/art-director";
 
   return (
-    <div className="relative flex min-h-screen flex-col overflow-x-hidden bg-background text-foreground">
-      {/* Subtle Gallery Ambient Lighting & Architectural Micro-Grid */}
-      <div
-        aria-hidden
-        className="pointer-events-none fixed inset-0 studio-dot-grid opacity-30 dark:opacity-20"
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_12%_10%,rgba(89,44,229,0.09),transparent_42%),radial-gradient(circle_at_88%_88%,rgba(213,250,115,0.08),transparent_38%)] dark:bg-[radial-gradient(circle_at_12%_10%,rgba(89,44,229,0.22),transparent_46%),radial-gradient(circle_at_88%_88%,rgba(62,52,111,0.24),transparent_46%)]"
-      />
-
+    <div className="relative flex min-h-screen flex-col overflow-x-hidden text-foreground">
       {mode === "preview" && (
-        <div className="relative z-40 flex flex-wrap items-center justify-between gap-2 border-b border-amber-300/60 bg-amber-50/90 px-4 py-1 text-[11px] text-amber-950 dark:border-amber-700/50 dark:bg-amber-950/40 dark:text-amber-100">
+        <div className="relative z-40 flex flex-wrap items-center justify-between gap-2 border-b border-amber-400/35 bg-[#1A160B]/85 px-4 py-1 text-[11px] text-amber-100 backdrop-blur-md">
           <span className="font-medium">
             Development Preview Mode — Data persists in local preview store.
           </span>
@@ -150,8 +140,8 @@ export function AppShell({
         </div>
       )}
 
-      {/* Minimal Top Bar (Zero sidebars, zero drawers) */}
-      <header className="sticky top-0 z-30 border-b border-border/75 bg-surface/75 shadow-[0_1px_12px_-6px_rgba(21,18,31,0.08)] backdrop-blur-2xl dark:bg-[#141020]/75 dark:shadow-black/40">
+      {/* Futuristic Glass Top Bar (Zero sidebars, zero drawers) */}
+      <header className="sticky top-0 z-30 border-b border-[#5DA5E5]/25 bg-[#061124]/72 shadow-[0_6px_28px_-14px_rgba(3,8,18,0.88),0_1px_0_rgba(93,165,229,0.12)] backdrop-blur-2xl">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
             <Link href={homeHref} className="focus:outline-none">
@@ -187,7 +177,7 @@ export function AppShell({
             <button
               type="button"
               onClick={() => setSearchOpen((v) => !v)}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-border/90 bg-surface/90 text-muted-foreground shadow-2xs transition-all hover:border-[#592CE5]/35 hover:bg-muted hover:text-foreground"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#5DA5E5]/28 bg-[#0C1A30]/75 text-[#CDD5E3] shadow-2xs transition-all hover:border-[#5DA5E5]/60 hover:bg-[#142644] hover:text-white hover:shadow-[0_0_16px_-4px_rgba(93,165,229,0.5)] cursor-pointer"
               aria-label="Search workspace"
               title="Search"
             >
@@ -199,12 +189,12 @@ export function AppShell({
               <button
                 type="button"
                 onClick={() => setNotifOpen((v) => !v)}
-                className="relative flex h-9 w-9 items-center justify-center rounded-full border border-border/90 bg-surface/90 text-muted-foreground shadow-2xs transition-all hover:border-[#592CE5]/35 hover:bg-muted hover:text-foreground"
+                className="relative flex h-9 w-9 items-center justify-center rounded-full border border-[#5DA5E5]/28 bg-[#0C1A30]/75 text-[#CDD5E3] shadow-2xs transition-all hover:border-[#5DA5E5]/60 hover:bg-[#142644] hover:text-white hover:shadow-[0_0_16px_-4px_rgba(93,165,229,0.5)] cursor-pointer"
                 aria-label="Notifications"
               >
                 <Bell className="h-4 w-4" />
                 {unreadCount > 0 && (
-                  <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#592CE5] px-1 text-[10px] font-bold text-white">
+                  <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#5DA5E5] px-1 text-[10px] font-bold text-[#041022] shadow-[0_0_10px_rgba(93,165,229,0.8)]">
                     {unreadCount}
                   </span>
                 )}
@@ -247,7 +237,7 @@ export function AppShell({
                               "block rounded-xl border p-2.5 text-xs transition-colors hover:bg-muted",
                               n.isRead
                                 ? "border-transparent opacity-75"
-                                : "border-primary/20 bg-[#EADFFF]/35 dark:bg-[#3E346F]/25"
+                                : "border-primary/20 bg-[#CDD5E3]/35 dark:bg-[#22395C]/25"
                             )}
                           >
                             <div className="flex items-center justify-between gap-2">
@@ -270,7 +260,7 @@ export function AppShell({
             <button
               type="button"
               onClick={toggleTheme}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-border/90 bg-surface/90 text-muted-foreground shadow-2xs transition-all hover:border-[#592CE5]/35 hover:bg-muted hover:text-foreground"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#5DA5E5]/28 bg-[#0C1A30]/75 text-[#CDD5E3] shadow-2xs transition-all hover:border-[#5DA5E5]/60 hover:bg-[#142644] hover:text-white hover:shadow-[0_0_16px_-4px_rgba(93,165,229,0.5)] cursor-pointer"
               aria-label="Toggle theme"
             >
               {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
@@ -290,15 +280,15 @@ export function AppShell({
                   className={cn(
                     "inline-flex items-center gap-2 rounded-full border bg-surface/90 py-1 pl-1.5 pr-3 shadow-2xs transition-all cursor-pointer",
                     adMenuOpen
-                      ? "border-[#592CE5]/50 ring-2 ring-[#592CE5]/20"
-                      : "border-border/90 hover:border-[#592CE5]/35 hover:bg-muted/80"
+                      ? "border-[#5DA5E5]/50 ring-2 ring-[#5DA5E5]/20"
+                      : "border-border/90 hover:border-[#5DA5E5]/35 hover:bg-muted/80"
                   )}
                 >
                   <Avatar name={user.fullName} src={user.avatarUrl} size="sm" />
                   <div className="hidden sm:block text-left leading-tight">
                     <p className="text-xs font-semibold text-foreground">{user.fullName}</p>
                     <p className="flex items-center gap-1 text-[10px] text-muted-foreground">
-                      <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#95C91A] dark:bg-[#D5FA73]" />
+                      <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#5DA5E5] dark:bg-[#8AC4FF]" />
                       {ROLE_META[user.roleKey].label}
                     </p>
                   </div>
@@ -318,7 +308,7 @@ export function AppShell({
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 6, scale: 0.96 }}
                       transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-                      className="absolute right-0 top-11 z-50 w-52 overflow-hidden rounded-2xl border border-border/90 bg-surface/95 p-1.5 shadow-xl shadow-[#3E346F]/10 backdrop-blur-2xl dark:bg-[#191427]/95 dark:shadow-black/50"
+                      className="absolute right-0 top-11 z-50 w-52 overflow-hidden rounded-2xl border border-[#5DA5E5]/30 bg-[#0A172C]/95 p-1.5 shadow-[0_18px_46px_-12px_rgba(2,6,16,0.9),0_0_24px_-10px_rgba(93,165,229,0.35)] backdrop-blur-2xl"
                     >
                       <button
                         type="button"
@@ -327,9 +317,9 @@ export function AppShell({
                           setAdMenuOpen(false);
                           router.push("/art-director?view=users");
                         }}
-                        className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-medium text-foreground transition-colors hover:bg-muted cursor-pointer"
+                        className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-medium text-foreground transition-colors hover:bg-[#22395C]/65 cursor-pointer"
                       >
-                        <Users className="h-3.5 w-3.5 text-[#592CE5] dark:text-[#D5FA73]" />
+                        <Users className="h-3.5 w-3.5 text-[#8AC4FF]" />
                         <span>Role Assign</span>
                       </button>
 
@@ -359,7 +349,7 @@ export function AppShell({
                   <div className="leading-tight">
                     <p className="text-xs font-semibold text-foreground">{user.fullName}</p>
                     <p className="flex items-center gap-1 text-[10px] text-muted-foreground">
-                      <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#95C91A] dark:bg-[#D5FA73]" />
+                      <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#5DA5E5] dark:bg-[#8AC4FF]" />
                       {ROLE_META[user.roleKey].label}
                     </p>
                   </div>
@@ -474,7 +464,7 @@ export function AppShell({
                                 className="flex items-center justify-between rounded-lg px-2 py-1.5 hover:bg-muted"
                               >
                                 <span className="flex items-center gap-1.5 font-medium">
-                                  <Sparkles className="h-3 w-3 text-[#592CE5]" />
+                                  <Sparkles className="h-3 w-3 text-[#5DA5E5]" />
                                   {pr.title}
                                 </span>
                                 <span className="text-[11px] text-muted-foreground">{pr.aiTool}</span>
@@ -492,9 +482,34 @@ export function AppShell({
         </AnimatePresence>
       </header>
 
-      <main className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 py-6 sm:px-6 lg:px-8">
+      <motion.main
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+        className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 py-6 sm:px-6 lg:px-8"
+      >
         {children}
-      </main>
+      </motion.main>
+
+      <footer className="relative z-10 mt-auto border-t border-[#5DA5E5]/18 bg-[#050D1B]/65 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-4 text-[11px] text-[#96ABC9] sm:px-6 lg:px-8">
+          <div className="flex items-center gap-2.5">
+            <span className="animate-neon-pulse h-1.5 w-1.5 rounded-full bg-[#5DA5E5]" />
+            <span className="font-medium text-[#CDD5E3]">DATAI2I</span>
+            <span className="opacity-60">·</span>
+            <span>Ad Intelligence &amp; Agency Operating System</span>
+          </div>
+          <div className="flex items-center gap-4">
+            <Link href={homeHref} className="transition-colors hover:text-[#8AC4FF]">
+              Workspace
+            </Link>
+            <span className="opacity-50">|</span>
+            <span className="font-mono text-[10px] uppercase tracking-wider text-[#8EA3C4]">
+              {mode === "supabase" ? "Supabase Live" : "Preview Mode"}
+            </span>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }

@@ -16,17 +16,17 @@ export function DialogContent({
 }: React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>) {
   return (
     <DialogPrimitive.Portal>
-      <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-[#110E1B]/65 backdrop-blur-md data-[state=open]:animate-in data-[state=closed]:animate-out" />
+      <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-[#030812]/75 backdrop-blur-md" />
       <DialogPrimitive.Content
         className={cn(
-          "fixed left-1/2 top-1/2 z-50 max-h-[90vh] w-[95vw] max-w-xl -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-3xl border border-border/90 bg-surface/95 p-6 shadow-2xl shadow-black/20 backdrop-blur-2xl ring-1 ring-inset ring-white/15 focus:outline-none dark:ring-white/10",
+          "fixed left-1/2 top-1/2 z-50 max-h-[90vh] w-[95vw] max-w-xl -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-3xl border border-[#5DA5E5]/35 bg-[#0A172C]/92 p-6 text-foreground shadow-[0_24px_64px_-16px_rgba(2,6,16,0.92),0_0_38px_-14px_rgba(93,165,229,0.38)] backdrop-blur-2xl ring-1 ring-inset ring-white/10 focus:outline-none",
           className
         )}
         {...props}
       >
         {children}
         <DialogPrimitive.Close
-          className="absolute right-4 top-4 rounded-full border border-transparent p-1.5 text-muted-foreground transition-colors hover:border-border hover:bg-muted hover:text-foreground"
+          className="absolute right-4 top-4 rounded-full border border-[#5DA5E5]/20 p-1.5 text-muted-foreground transition-colors hover:border-[#5DA5E5]/50 hover:bg-[#22395C]/60 hover:text-foreground cursor-pointer"
           aria-label="Close"
         >
           <X className="h-4 w-4" />
@@ -66,4 +66,3 @@ export function DialogDescription({
     />
   );
 }
-

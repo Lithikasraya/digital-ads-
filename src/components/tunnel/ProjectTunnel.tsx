@@ -84,7 +84,7 @@ export function ProjectTunnel({
           </span>
         </div>
 
-        <span className="rounded-full border border-[#592CE5]/30 bg-[#592CE5]/10 px-3 py-0.5 text-[11px] font-semibold tabular-nums text-[#3E346F] dark:text-[#EADFFF]">
+        <span className="rounded-full border border-[#5DA5E5]/30 bg-[#5DA5E5]/10 px-3 py-0.5 text-[11px] font-semibold tabular-nums text-[#22395C] dark:text-[#CDD5E3]">
           {progress}% Complete
         </span>
       </div>
@@ -98,10 +98,10 @@ export function ProjectTunnel({
           className={cn(
             "h-full rounded-full shadow-xs",
             status === "completed" || status === "internally_approved"
-              ? "bg-gradient-to-r from-[#87BD12] to-[#D5FA73]"
+              ? "bg-gradient-to-r from-[#87BD12] to-[#8AC4FF]"
               : isRevision
               ? "bg-gradient-to-r from-amber-500 to-amber-300"
-              : "bg-gradient-to-r from-[#3E346F] via-[#592CE5] to-[#9E88FF]"
+              : "bg-gradient-to-r from-[#22395C] via-[#5DA5E5] to-[#9E88FF]"
           )}
         />
       </div>
@@ -148,11 +148,11 @@ export function ProjectTunnel({
                 className={cn(
                   "relative flex items-center justify-between gap-3 rounded-2xl border px-3.5 py-3 ring-1 ring-inset ring-white/25 backdrop-blur-md transition-all md:flex-col md:items-start md:justify-between dark:ring-white/5",
                   done
-                    ? "border-[#D5FA73]/65 bg-[#D5FA73]/14 dark:bg-[#D5FA73]/10"
+                    ? "border-[#8AC4FF]/65 bg-[#8AC4FF]/14 dark:bg-[#8AC4FF]/10"
                     : revisionActive
                     ? "border-amber-400/75 bg-amber-50/75 dark:border-amber-500/60 dark:bg-amber-950/35"
                     : active
-                    ? "border-[#592CE5]/65 bg-[#592CE5]/12 shadow-md shadow-[#592CE5]/10 dark:border-[#EADFFF]/40 dark:bg-[#3E346F]/45"
+                    ? "border-[#5DA5E5]/65 bg-[#5DA5E5]/12 shadow-md shadow-[#5DA5E5]/10 dark:border-[#CDD5E3]/40 dark:bg-[#22395C]/45"
                     : "border-border/80 bg-surface/65"
                 )}
               >
@@ -161,11 +161,11 @@ export function ProjectTunnel({
                     className={cn(
                       "flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold",
                       done
-                        ? "bg-[#D5FA73] text-[#15121F]"
+                        ? "bg-[#8AC4FF] text-[#050D1B]"
                         : revisionActive
                         ? "bg-amber-500 text-white"
                         : active
-                        ? "bg-[#592CE5] text-white shadow-sm shadow-[#592CE5]/40"
+                        ? "bg-[#5DA5E5] text-white shadow-sm shadow-[#5DA5E5]/40"
                         : "bg-muted text-muted-foreground"
                     )}
                   >
