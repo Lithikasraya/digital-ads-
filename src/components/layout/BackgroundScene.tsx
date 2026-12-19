@@ -4,7 +4,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 
 // Tune frame playback speed here (frames per second)
-const TARGET_FPS = 6;
+const TARGET_FPS = 8;
 const FRAME_DIR = "/media/frames/video-1797654179628_ec7f7466-jpg-frames";
 const FRAME_COUNT = 20;
 
@@ -13,33 +13,37 @@ function getFrameUrl(index: number): string {
   return `${FRAME_DIR}/ezgif-frame-${num}.jpg`;
 }
 
+type DrawableFrame = ImageBitmap | HTMLImageElement;
+
+function getFrameSize(frame: DrawableFrame): { w: number; h: number } {
+  if ("naturalWidth" in frame) {
+    return { w: frame.naturalWidth || 1280, h: frame.naturalHeight || 734 };
+  }
+  return { w: frame.width || 1280, h: frame.height || 734 };
+}
+
 /**
- * Draw an image onto a canvas using object-fit: cover math with custom focal point.
+ * Draw ONE sharp frame using cover logic without unnecessary overscaling.
  */
-function drawCover(
+function drawSharpCover(
   ctx: CanvasRenderingContext2D,
-  img: HTMLImageElement,
+  frame: DrawableFrame,
   canvasW: number,
   canvasH: number,
   posX: number,
   posY: number
 ) {
-  const imgW = img.naturalWidth || 1280;
-  const imgH = img.naturalHeight || 734;
-  const canvasRatio = canvasW / canvasH;
-  const imgRatio = imgW / imgH;
-
-  let drawW = canvasW;
-  let drawH = canvasH;
-  if (canvasRatio > imgRatio) {
-    drawH = canvasW / imgRatio;
-  } else {
-    drawW = canvasH * imgRatio;
-  }
-
+  const { w: imgW, h: imgH } = getFrameSize(frame);
+  const scale = Math.max(canvasW / imgW, canvasH / imgH);
+  const drawW = imgW * scale;
+  const drawH = imgH * scale;
   const offsetX = (canvasW - drawW) * posX;
   const offsetY = (canvasH - drawH) * posY;
-  ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
+
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
+  ctx.globalAlpha = 1;
+  ctx.drawImage(frame, offsetX, offsetY, drawW, drawH);
 }
 
 function isAuthRoute(pathname: string | null): boolean {
@@ -53,22 +57,24 @@ function isAuthRoute(pathname: string | null): boolean {
 
 /**
  * Background layer mounted once in RootLayout at fixed inset-0 z-0 pointer-events-none.
- * - On AUTH pages (/login, /signup, /auth/*): plays the 20 JPG frames on <canvas>
- *   in a calm ping-pong loop with smooth cross-fades (~6 fps, steady framing).
- *   Mobile (<768px) and prefers-reduced-motion show the static poster only.
- * - On ALL OTHER pages: does NOT preload or play frames — renders a static deep-navy
- *   glow background with radial neon-blue corner blooms and a faint dot grid.
+ * - On AUTH pages (/login, /signup, /auth/*): draws crisp single frames (no cross-fade
+ *   ghosting) at TARGET_FPS in a ping-pong loop, decoded via createImageBitmap / img.decode().
+ *   Source frames are 1280x734 JPGs (no higher-res MP4/WebM exists in public/media).
+ * - On mobile (<768px) and prefers-reduced-motion: static poster only.
+ * - On ALL OTHER pages: static deep-navy background with corner radial glows and dot grid.
  */
 export function BackgroundScene() {
   const pathname = usePathname();
   const isAuth = isAuthRoute(pathname);
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const framesRef = useRef<HTMLImageElement[]>([]);
+  const framesRef = useRef<Array<DrawableFrame | null>>(
+    new Array(FRAME_COUNT).fill(null)
+  );
   const [hasFirstFrame, setHasFirstFrame] = useState(false);
-  const [animationReady, setAnimationReady] = useState(false);
+  const [readyCount, setReadyCount] = useState(0);
 
-  // Ping-pong sequence: 0,1,...,19,18,...,1 (seamless, no jump)
+  // Seamless ping-pong sequence: 0..19..1
   const sequence = useMemo(() => {
     const seq: number[] = [];
     for (let i = 0; i < FRAME_COUNT; i++) seq.push(i);
@@ -79,7 +85,7 @@ export function BackgroundScene() {
   const focalX = 0.5;
   const focalY = 0.48;
 
-  // Preload frames ONLY on auth pages (desktop + motion allowed)
+  // Preload & decode frames ONLY on auth pages (desktop + motion enabled)
   useEffect(() => {
     if (!isAuth || typeof window === "undefined") return;
 
@@ -88,36 +94,61 @@ export function BackgroundScene() {
     if (prefersReduced || isMobile) return;
 
     let cancelled = false;
-    let settledCount = 0;
-    const images: HTMLImageElement[] = new Array(FRAME_COUNT);
-    framesRef.current = images;
+    const bitmapsToClose: ImageBitmap[] = [];
+    const slotArray: Array<DrawableFrame | null> = new Array(FRAME_COUNT).fill(null);
+    framesRef.current = slotArray;
 
-    for (let i = 0; i < FRAME_COUNT; i++) {
+    async function loadFrame(index: number) {
+      const url = getFrameUrl(index);
       const img = new Image();
       img.decoding = "async";
-      img.onload = () => {
+      img.src = url;
+      try {
+        await img.decode();
         if (cancelled) return;
-        settledCount++;
-        if (i === 0) setHasFirstFrame(true);
-        if (settledCount >= 2) setAnimationReady(true);
-      };
-      img.onerror = () => {
-        if (cancelled) return;
-        settledCount++;
-        if (settledCount === FRAME_COUNT) setAnimationReady(true);
-      };
-      img.src = getFrameUrl(i);
-      images[i] = img;
+
+        let decoded: DrawableFrame = img;
+        if (typeof window.createImageBitmap === "function") {
+          try {
+            const bmp = await window.createImageBitmap(img);
+            if (cancelled) {
+              bmp.close();
+              return;
+            }
+            bitmapsToClose.push(bmp);
+            decoded = bmp;
+          } catch {
+            decoded = img;
+          }
+        }
+
+        slotArray[index] = decoded;
+        if (index === 0) setHasFirstFrame(true);
+        setReadyCount((c) => c + 1);
+      } catch {
+        // Ignore single frame decode failure gracefully
+      }
+    }
+
+    for (let i = 0; i < FRAME_COUNT; i++) {
+      void loadFrame(i);
     }
 
     return () => {
       cancelled = true;
+      for (const bmp of bitmapsToClose) {
+        try {
+          bmp.close();
+        } catch {
+          // Ignore already closed bitmap
+        }
+      }
     };
   }, [isAuth]);
 
-  // Drive DPR-aware canvas draw & calm ping-pong loop ONLY on auth pages
+  // Crisp single-frame ping-pong loop (NO cross-fade alpha blending)
   useEffect(() => {
-    if (!isAuth || (!hasFirstFrame && !animationReady)) return;
+    if (!isAuth || (!hasFirstFrame && readyCount === 0)) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d", { alpha: false });
@@ -130,12 +161,29 @@ export function BackgroundScene() {
     let disposed = false;
     let rafId = 0;
     let paused = document.hidden;
-    let lastTime = performance.now();
-    let elapsedFrames = 0;
+    let lastStepTime = performance.now();
+    let seqIdx = 0;
     const msPerFrame = 1000 / TARGET_FPS;
 
-    function resize() {
+    function findClosestLoaded(idx: number): DrawableFrame | null {
+      const imgs = framesRef.current;
+      if (imgs[idx]) return imgs[idx];
+      for (let d = 1; d < FRAME_COUNT; d++) {
+        if (imgs[idx - d]) return imgs[idx - d];
+        if (imgs[idx + d]) return imgs[idx + d];
+      }
+      return null;
+    }
+
+    function paintCurrent() {
       if (!canvas || !ctx) return;
+      const frame = findClosestLoaded(sequence[seqIdx]);
+      if (!frame) return;
+      drawSharpCover(ctx, frame, canvas.width, canvas.height, focalX, focalY);
+    }
+
+    function resize() {
+      if (!canvas) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const width = window.innerWidth;
       const height = window.innerHeight;
@@ -143,28 +191,10 @@ export function BackgroundScene() {
       canvas.height = Math.max(1, Math.floor(height * dpr));
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
-
-      const first = framesRef.current[0];
-      if (first && first.complete && first.naturalWidth > 0) {
-        ctx.globalAlpha = 1;
-        drawCover(ctx, first, canvas.width, canvas.height, focalX, focalY);
-      }
+      paintCurrent();
     }
 
     resize();
-
-    function findClosestLoaded(idx: number): HTMLImageElement | null {
-      const imgs = framesRef.current;
-      const direct = imgs[idx];
-      if (direct && direct.complete && direct.naturalWidth > 0) return direct;
-      for (let d = 1; d < FRAME_COUNT; d++) {
-        const prev = imgs[idx - d];
-        if (prev && prev.complete && prev.naturalWidth > 0) return prev;
-        const next = imgs[idx + d];
-        if (next && next.complete && next.naturalWidth > 0) return next;
-      }
-      return null;
-    }
 
     function render(now: number) {
       if (disposed || paused || !canvas || !ctx) {
@@ -172,41 +202,10 @@ export function BackgroundScene() {
         return;
       }
 
-      const delta = Math.min(now - lastTime, 120);
-      lastTime = now;
-
-      const cw = canvas.width;
-      const ch = canvas.height;
-      const loadedCount = framesRef.current.filter(
-        (img) => img && img.complete && img.naturalWidth > 0
-      ).length;
-
-      if (loadedCount >= 2) {
-        elapsedFrames += delta / msPerFrame;
-        const seqLen = sequence.length;
-        const exactPos = elapsedFrames % seqLen;
-        const currSeqIdx = Math.floor(exactPos);
-        const nextSeqIdx = (currSeqIdx + 1) % seqLen;
-        const blend = exactPos - currSeqIdx;
-
-        const currImg = findClosestLoaded(sequence[currSeqIdx]);
-        const nextImg = findClosestLoaded(sequence[nextSeqIdx]);
-
-        ctx.globalAlpha = 1;
-        if (currImg) {
-          drawCover(ctx, currImg, cw, ch, focalX, focalY);
-        }
-        if (nextImg && nextImg !== currImg && blend > 0.01) {
-          ctx.globalAlpha = blend;
-          drawCover(ctx, nextImg, cw, ch, focalX, focalY);
-          ctx.globalAlpha = 1;
-        }
-      } else {
-        const first = framesRef.current[0];
-        if (first && first.complete && first.naturalWidth > 0) {
-          ctx.globalAlpha = 1;
-          drawCover(ctx, first, cw, ch, focalX, focalY);
-        }
+      if (now - lastStepTime >= msPerFrame) {
+        lastStepTime = now - ((now - lastStepTime) % msPerFrame);
+        seqIdx = (seqIdx + 1) % sequence.length;
+        paintCurrent();
       }
 
       rafId = window.requestAnimationFrame(render);
@@ -215,7 +214,7 @@ export function BackgroundScene() {
     function handleVisibility() {
       paused = document.hidden;
       if (!paused && !disposed && !rafId) {
-        lastTime = performance.now();
+        lastStepTime = performance.now();
         rafId = window.requestAnimationFrame(render);
       } else if (paused && rafId) {
         window.cancelAnimationFrame(rafId);
@@ -239,9 +238,9 @@ export function BackgroundScene() {
       window.removeEventListener("resize", resize);
       document.removeEventListener("visibilitychange", handleVisibility);
     };
-  }, [isAuth, hasFirstFrame, animationReady, focalX, focalY, sequence]);
+  }, [isAuth, hasFirstFrame, readyCount, focalX, focalY, sequence]);
 
-  // Non-auth pages: pure static deep-navy glow background (zero animation, zero frame loads)
+  // Non-auth inner pages: pure static deep-navy glow background (no animation, no frame loads)
   if (!isAuth) {
     return (
       <div
@@ -260,49 +259,77 @@ export function BackgroundScene() {
     );
   }
 
-  // Auth pages: calm, bright, steady animated holographic hub shifted left of the card
+  // Auth pages: crisp single-frame canvas + mild SVG unsharp mask + subtle film grain
   return (
     <div
       aria-hidden
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#050D1B]"
     >
-      {/* Steady frame layer — centered in the visible left area beside the right card */}
+      {/* Hidden SVG unsharp-mask sharpen filter (mild, zero blur) */}
+      <svg className="absolute h-0 w-0" aria-hidden focusable="false">
+        <defs>
+          <filter id="da-unsharp" colorInterpolationFilters="sRGB">
+            <feConvolveMatrix
+              order="3"
+              preserveAlpha="true"
+              kernelMatrix="0 -0.22 0 -0.22 1.88 -0.22 0 -0.22 0"
+            />
+          </filter>
+        </defs>
+      </svg>
+
+      {/* Steady hub frame shifted left so it sits unobstructed beside the right Login card */}
       <div className="absolute inset-0 lg:-translate-x-[12%]">
-        {/* Static poster (also used on mobile <768px & prefers-reduced-motion) */}
+        {/* Static poster (mobile <768px & prefers-reduced-motion) */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={getFrameUrl(0)}
           alt=""
-          className="h-full w-full object-cover transition-opacity duration-500"
+          className="h-full w-full object-cover"
           style={{
             objectPosition: "50% 48%",
-            opacity: animationReady ? 0 : 1,
+            filter: "url(#da-unsharp) contrast(1.08) saturate(1.1)",
+            opacity: hasFirstFrame || readyCount > 0 ? 0 : 1,
           }}
         />
 
-        {/* Calm cross-fading ping-pong frame canvas */}
+        {/* Single-frame crisp canvas (no alpha ghosting, no blur) */}
         <canvas
           ref={canvasRef}
-          className="absolute inset-0 h-full w-full transition-opacity duration-500"
-          style={{ opacity: animationReady || hasFirstFrame ? 1 : 0 }}
+          className="absolute inset-0 h-full w-full"
+          style={{
+            filter: "url(#da-unsharp) contrast(1.08) saturate(1.1)",
+            opacity: hasFirstFrame || readyCount > 0 ? 1 : 0,
+          }}
         />
       </div>
 
-      {/* Light navy gradient overlay (0.15 -> 0.35 over hub, slightly darker behind right card) */}
+      {/* Subtle film grain (opacity ~0.04) to soften upscaling on large monitors */}
       <div
         className="absolute inset-0"
         style={{
-          background:
-            "linear-gradient(100deg, rgba(5,13,27,0.15) 0%, rgba(5,13,27,0.22) 48%, rgba(5,13,27,0.35) 68%, rgba(5,13,27,0.68) 100%)",
+          opacity: 0.04,
+          backgroundImage:
+            "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")",
+          backgroundRepeat: "repeat",
         }}
       />
 
-      {/* Gentle edge vignette so hub remains vivid & sharp */}
+      {/* Light navy overlay (0.10 -> 0.30 over hub, darker only behind right card) */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse at 38% 48%, transparent 38%, rgba(5,13,27,0.42) 82%, rgba(3,8,18,0.72) 100%)",
+            "linear-gradient(100deg, rgba(5,13,27,0.10) 0%, rgba(5,13,27,0.18) 46%, rgba(5,13,27,0.30) 68%, rgba(5,13,27,0.62) 100%)",
+        }}
+      />
+
+      {/* Edge-only vignette — leaves center-left hub sharp & clear */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse at 38% 48%, transparent 48%, rgba(5,13,27,0.38) 85%, rgba(3,8,18,0.68) 100%)",
         }}
       />
     </div>
