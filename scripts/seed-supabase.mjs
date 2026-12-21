@@ -47,23 +47,9 @@ async function run() {
   const existingUsers = existingList?.users ?? [];
   const userIds = {};
 
+  // Track existing auth users without modifying roles or auto-promoting unknown users
   for (const existing of existingUsers) {
-    if (existing.email && !USERS.some((u) => u.email === existing.email.toLowerCase())) {
-      const { data: prof } = await supabase
-        .from("profiles")
-        .select("role_key")
-        .eq("id", existing.id)
-        .maybeSingle();
-      if (!prof) {
-        await supabase.from("profiles").upsert({
-          id: existing.id,
-          email: existing.email.toLowerCase(),
-          full_name: existing.user_metadata?.full_name || existing.email.split("@")[0],
-          role_key: "art_director",
-          is_approved: true,
-          is_active: true,
-        });
-      }
+    if (existing.email) {
       userIds[existing.email.toLowerCase()] = existing.id;
     }
   }
@@ -73,8 +59,15 @@ async function run() {
     if (!found) {
       const seedPassword =
         u.roleKey === "art_director"
-          ? env.SEED_ART_DIRECTOR_PASSWORD || "ChangeMeOnSeed!2026"
-          : env.SEED_TEAM_PASSWORD || "DataI2I@2026";
+          ? env.SEED_ART_DIRECTOR_PASSWORD
+          : env.SEED_TEAM_PASSWORD;
+      if (!seedPassword) {
+        throw new Error(
+          `Missing required env var ${
+            u.roleKey === "art_director" ? "SEED_ART_DIRECTOR_PASSWORD" : "SEED_TEAM_PASSWORD"
+          } to create new account ${u.email}. Existing accounts are left untouched.`
+        );
+      }
       const { data, error } = await supabase.auth.admin.createUser({
         email: u.email,
         password: seedPassword,
@@ -86,16 +79,25 @@ async function run() {
     }
     userIds[u.email] = found.id;
 
-    await supabase.from("profiles").upsert({
-      id: found.id,
-      email: u.email,
-      full_name: u.fullName,
-      role_key: u.roleKey,
-      department_key: u.depts[0] ?? null,
-      is_approved: true,
-      is_active: true,
-      invited_by: userIds["director@gmail.com"] ?? null,
-    });
+    // Only insert profile if missing — never overwrite existing user roles/flags
+    const { data: existingProfile } = await supabase
+      .from("profiles")
+      .select("id")
+      .eq("id", found.id)
+      .maybeSingle();
+
+    if (!existingProfile) {
+      await supabase.from("profiles").insert({
+        id: found.id,
+        email: u.email,
+        full_name: u.fullName,
+        role_key: u.roleKey,
+        department_key: u.depts[0] ?? null,
+        is_approved: true,
+        is_active: true,
+        invited_by: userIds["director@gmail.com"] ?? null,
+      });
+    }
 
     if (u.depts.length > 0) {
       await supabase

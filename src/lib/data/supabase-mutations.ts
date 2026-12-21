@@ -1754,14 +1754,17 @@ export async function sbClaimProjectTicket(projectId: string, user: Profile) {
   if (user.roleKey !== "art_director" || !user.isApproved || !user.isActive) {
     throw new Error("Only an approved active Art Director can claim ticket responsibility");
   }
-  const supabase = createSupabaseAdminClient() ?? (await createSupabaseServerClient());
+  const userSupabase = await createSupabaseServerClient();
+  const supabase = createSupabaseAdminClient() ?? userSupabase;
   if (!supabase) throw new Error("Supabase not configured");
 
-  // Try atomic PostgreSQL RPC first
-  const { data: rpcData, error: rpcErr } = await supabase.rpc("claim_project_ticket", {
-    p_project_id: projectId,
-    p_user_id: user.id,
-  });
+  // Try atomic PostgreSQL RPC using the authenticated Art Director session (auth.uid() required)
+  const { data: rpcData, error: rpcErr } = userSupabase
+    ? await userSupabase.rpc("claim_project_ticket", {
+        p_project_id: projectId,
+        p_user_id: user.id,
+      })
+    : { data: null, error: new Error("Authenticated Supabase client unavailable") };
 
   if (!rpcErr && rpcData) {
     const claimed = rpcData as { client_id: string; title: string };
