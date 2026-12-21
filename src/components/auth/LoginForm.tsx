@@ -62,11 +62,11 @@ export function LoginForm({ previewMode, readiness = null }: LoginFormProps) {
         setLoading(false);
         return;
       }
-      setSuccess("Signed in. Redirecting...");
+      setSuccess("Logged in. Redirecting...");
       router.replace(data.redirectTo);
       router.refresh();
     } catch {
-      setError("Network error while signing in. Please try again.");
+      setError("Network error while logging in. Please try again.");
       setLoading(false);
     }
   }

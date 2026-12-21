@@ -86,7 +86,7 @@ export function SignupForm({ supabaseReady }: SignupFormProps) {
 
       if (data.user && !data.session) {
         setSuccess(
-          "Account created. Check your email to confirm your address before signing in."
+          "Account created. Check your email to confirm your address before logging in."
         );
       } else {
         setSuccess(
