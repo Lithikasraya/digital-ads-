@@ -583,17 +583,18 @@ export function ProjectWorkspaceClient({
         transition={{ duration: 0.28 }}
         className="relative mb-7 overflow-hidden rounded-3xl border border-border/80 bg-surface/85 p-5 shadow-xl shadow-[#22395C]/5 backdrop-blur-2xl sm:p-6 dark:bg-[#1A1529]/85 dark:shadow-black/35"
       >
-        {/* Subtle top ambient optical glow */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/images/tile-tunnel.jpg"
-          alt=""
+        {/* Pure CSS neon radial glow & faint circuit grid backdrop */}
+        <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-12 dark:opacity-22"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse 52% 65% at 15% 20%, rgba(93,165,229,0.2) 0%, transparent 70%), radial-gradient(ellipse 46% 58% at 88% 82%, rgba(121,90,206,0.14) 0%, transparent 72%)",
+          }}
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 bg-gradient-to-br from-surface/95 via-surface/85 to-surface/90 dark:from-[#050D1B]/92 dark:via-[#1B162C]/85 dark:to-[#050D1B]/95"
+          className="studio-dot-grid pointer-events-none absolute inset-0 opacity-22"
         />
 
         <div className="relative z-10 space-y-5">
@@ -702,7 +703,6 @@ export function ProjectWorkspaceClient({
                 layoutId="ws-tile-brand"
                 onClick={() => setTileParam("brand")}
                 accent="indigo"
-                backgroundImage="/images/tile-brand.jpg"
                 ariaLabel="Open Brand Details"
                 topRight={
                   <Badge variant="neutral">
@@ -742,7 +742,6 @@ export function ProjectWorkspaceClient({
                 layoutId="ws-tile-production"
                 onClick={() => setTileParam("production")}
                 accent="indigo"
-                backgroundImage="/images/tile-production.jpg"
                 ariaLabel="Open Production Workspace"
                 topRight={
                   <Badge variant="indigo">
@@ -773,7 +772,6 @@ export function ProjectWorkspaceClient({
                 layoutId="ws-tile-review"
                 onClick={() => setTileParam("review")}
                 accent={isCompleted ? "lime" : isRevision ? "amber" : "indigo"}
-                backgroundImage="/images/tile-review.jpg"
                 ariaLabel="Open Assignment, Review & Approval"
                 topRight={
                   <Badge variant={detail.deliverables.length > 0 ? "indigo" : "neutral"}>
@@ -1126,7 +1124,6 @@ export function ProjectWorkspaceClient({
                   <VerticalTile
                     onClick={() => setOverlayParam({ upload: "1" })}
                     accent="indigo"
-                    backgroundImage="/images/tile-production.jpg"
                     ariaLabel="Upload Content"
                     className="border-dashed border-[#5DA5E5]/45 bg-[#5DA5E5]/5 dark:bg-[#22395C]/20"
                     topRight={<Badge variant="indigo">Upload</Badge>}
@@ -1466,11 +1463,6 @@ export function ProjectWorkspaceClient({
                               layoutId={`review-tile-${d.id}`}
                               onClick={() => setOverlayParam({ submission: d.id })}
                               accent={dApproved ? "lime" : dRev ? "amber" : "indigo"}
-                              backgroundImage={
-                                latestVer?.fileUrl && isImageUrl(latestVer.fileUrl)
-                                  ? latestVer.fileUrl
-                                  : "/images/tile-review.jpg"
-                              }
                               ariaLabel={`Review ${d.title}`}
                               topRight={
                                 <Badge variant={dApproved ? "lime" : dRev ? "amber" : "indigo"}>

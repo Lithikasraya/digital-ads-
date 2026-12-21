@@ -110,31 +110,37 @@ export function TeamProjectsClient({
             </div>
 
             <ScrollReveal className="mb-7 grid w-full max-w-xl grid-cols-3 gap-3">
-              <GlowCard className="px-4 py-3 text-center">
-                <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#8FA3BF]">
+              <GlowCard className="px-4 pb-0 pt-3.5 text-center">
+                <p className="inline-flex items-center justify-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.14em] text-[#8FA3BF]">
+                  <span className="animate-neon-pulse h-1.5 w-1.5 rounded-full bg-[#CDD5E3]" />
                   Published
                 </p>
-                <p className="mt-1 font-display text-2xl font-bold text-[#E6EEF9]">
+                <p className="mt-1 pb-3 font-display text-2xl font-bold text-[#E6EEF9] drop-shadow-[0_0_12px_rgba(93,165,229,0.45)]">
                   <CountUpStat value={projects.length} />
                 </p>
+                <div className="stat-glow-line" />
               </GlowCard>
-              <GlowCard className="px-4 py-3 text-center">
-                <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#8FA3BF]">
+              <GlowCard className="px-4 pb-0 pt-3.5 text-center">
+                <p className="inline-flex items-center justify-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.14em] text-[#8FA3BF]">
+                  <span className="animate-neon-pulse h-1.5 w-1.5 rounded-full bg-[#5DA5E5]" />
                   Assigned
                 </p>
-                <p className="mt-1 font-display text-2xl font-bold text-[#8AC4FF]">
+                <p className="mt-1 pb-3 font-display text-2xl font-bold text-[#8AC4FF] drop-shadow-[0_0_14px_rgba(93,165,229,0.65)]">
                   <CountUpStat value={assignedProjects.length} />
                 </p>
+                <div className="stat-glow-line" />
               </GlowCard>
-              <GlowCard className="px-4 py-3 text-center">
-                <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#8FA3BF]">
+              <GlowCard className="px-4 pb-0 pt-3.5 text-center">
+                <p className="inline-flex items-center justify-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.14em] text-[#8FA3BF]">
+                  <span className="animate-neon-pulse h-1.5 w-1.5 rounded-full bg-[#795ACE]" />
                   Available
                 </p>
-                <p className="mt-1 font-display text-2xl font-bold text-[#CBB8FF]">
+                <p className="mt-1 pb-3 font-display text-2xl font-bold text-[#CBB8FF] drop-shadow-[0_0_14px_rgba(121,90,206,0.55)]">
                   <CountUpStat
                     value={projects.filter((p) => p.status === "available" && !p.ownerId).length}
                   />
                 </p>
+                <div className="stat-glow-line" />
               </GlowCard>
             </ScrollReveal>
 
@@ -149,7 +155,6 @@ export function TeamProjectsClient({
                   layoutId="living-team-all"
                   onClick={() => navigateView("all")}
                   accent="indigo"
-                  backgroundImage="/images/tile-projects.jpg"
                   ariaLabel="Open All Projects"
                   topRight={<Badge variant="indigo">{projects.length} Total</Badge>}
                   visual={
@@ -175,7 +180,6 @@ export function TeamProjectsClient({
                   layoutId="living-team-assigned"
                   onClick={() => navigateView("assigned")}
                   accent="lime"
-                  backgroundImage="/images/tile-production.jpg"
                   ariaLabel="Open Assigned Projects"
                   topRight={<Badge variant="lime">{assignedProjects.length} Active</Badge>}
                   visual={

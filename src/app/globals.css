@@ -150,23 +150,23 @@ h4,
 
 /* ============================================================================
    Reusable Glow Card Utility (.glow-card)
-   Resting: 1px neon-blue border + soft outer glow + top-edge gradient highlight
-   Hover:   brighter border + stronger glow + 4px lift (250ms smooth transition)
+   Resting: 1px neon-blue border rgba(93,165,229,0.28) + outer glow + top highlight
+   Hover:   brighter border + stronger glow (48px) + 4px lift (250ms smooth)
    ============================================================================ */
 .glow-card {
   position: relative;
   border-radius: 1rem;
-  border: 1px solid rgba(93, 165, 229, 0.25);
+  border: 1px solid rgba(93, 165, 229, 0.28);
   background: linear-gradient(
     160deg,
     rgba(11, 24, 48, 0.78) 0%,
-    rgba(5, 13, 27, 0.82) 100%
+    rgba(5, 13, 27, 0.84) 100%
   );
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   box-shadow:
-    0 0 24px rgba(73, 120, 182, 0.18),
-    inset 0 1px 0 rgba(205, 213, 227, 0.12);
+    0 0 28px rgba(73, 120, 182, 0.22),
+    inset 0 1px 0 rgba(205, 213, 227, 0.14);
   transition:
     transform 250ms cubic-bezier(0.22, 1, 0.36, 1),
     border-color 250ms ease,
@@ -180,21 +180,187 @@ h4,
   inset-inline: 14%;
   top: 0;
   height: 1px;
+  z-index: 2;
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(138, 196, 255, 0.65) 50%,
+    rgba(138, 196, 255, 0.75) 50%,
     transparent 100%
   );
 }
 
 .glow-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(93, 165, 229, 0.7);
+  border-color: rgba(93, 165, 229, 0.72);
   box-shadow:
-    0 0 40px rgba(93, 165, 229, 0.35),
-    0 16px 36px -14px rgba(2, 6, 16, 0.85),
-    inset 0 1px 0 rgba(205, 213, 227, 0.2);
+    0 0 48px rgba(93, 165, 229, 0.45),
+    0 18px 38px -14px rgba(2, 6, 16, 0.88),
+    inset 0 1px 0 rgba(205, 213, 227, 0.24);
+}
+
+/* Traveling light edge sweep on .glow-card-animated (GPU transform only) */
+@keyframes border-light-travel {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.glow-card-animated::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 275deg,
+    rgba(73, 120, 182, 0.45) 310deg,
+    rgba(138, 196, 255, 0.92) 338deg,
+    rgba(121, 90, 206, 0.48) 352deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.55;
+  animation: border-light-travel 9s linear infinite;
+  transition: opacity 250ms ease;
+  z-index: 2;
+}
+
+.glow-card-animated:hover::after {
+  opacity: 1;
+  animation-duration: 5.5s;
+}
+
+.glow-card[data-paused="true"]::after,
+.holo-tile[data-paused="true"] .holo-ring,
+.holo-tile[data-paused="true"] .holo-particle,
+.holo-tile[data-paused="true"] .holo-icon-float {
+  animation-play-state: paused !important;
+}
+
+/* ============================================================================
+   Holographic 3D Orbit Rings, Perspective Floor, Float & Particles
+   ============================================================================ */
+@keyframes holo-spin-cw {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes holo-spin-ccw {
+  0% {
+    transform: rotate(360deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes holo-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0) rotateX(0deg) rotateY(0deg);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0) rotateX(3deg) rotateY(-3deg);
+  }
+}
+
+@keyframes holo-particle-drift {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: translate3d(0, 0px, 0) scale(0.9);
+  }
+  50% {
+    opacity: 0.85;
+    transform: translate3d(0, -10px, 0) scale(1.25);
+  }
+}
+
+.holo-floor {
+  transform: translate(-50%, -50%) perspective(420px) rotateX(68deg);
+}
+
+.holo-ring-outer {
+  animation: holo-spin-cw 22s linear infinite;
+  animation-play-state: var(--orbit-play, running);
+  will-change: transform;
+}
+
+.holo-ring-mid {
+  animation: holo-spin-ccw 16s linear infinite;
+  animation-play-state: var(--orbit-play, running);
+  will-change: transform;
+}
+
+.holo-ring-inner {
+  animation: holo-spin-cw 11s linear infinite;
+  animation-play-state: var(--orbit-play, running);
+  will-change: transform;
+}
+
+.holo-tile:hover .holo-ring-outer {
+  animation-duration: 12s;
+}
+
+.holo-tile:hover .holo-ring-mid {
+  animation-duration: 9s;
+}
+
+.holo-tile:hover .holo-ring-inner {
+  animation-duration: 6.5s;
+}
+
+.holo-icon-float {
+  animation: holo-float 5.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.holo-particle {
+  animation: holo-particle-drift 5s ease-in-out infinite;
+  animation-play-state: var(--orbit-play, running);
+  will-change: transform, opacity;
+}
+
+/* Thin animated glow line for stat cards */
+@keyframes stat-glow-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+.stat-glow-line {
+  position: relative;
+  overflow: hidden;
+  height: 2px;
+  width: 100%;
+  background: rgba(93, 165, 229, 0.16);
+}
+
+.stat-glow-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, #8ac4ff, transparent);
+  animation: stat-glow-sweep 3.4s ease-in-out infinite;
+  will-change: transform;
 }
 
 html.light-theme .glow-card {
@@ -373,7 +539,12 @@ table tbody tr:hover {
 
 @media (prefers-reduced-motion: reduce) {
   .circuit-border::before,
-  .animate-neon-pulse {
+  .animate-neon-pulse,
+  .glow-card-animated::after,
+  .holo-ring,
+  .holo-icon-float,
+  .holo-particle,
+  .stat-glow-line::after {
     animation: none !important;
   }
 

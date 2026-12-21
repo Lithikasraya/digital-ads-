@@ -47,21 +47,12 @@ export function ProjectTileCard({ project, layoutPrefix = "tile" }: ProjectTileC
   const circumference = 2 * Math.PI * 34;
   const strokeOffset = circumference - (progressClamped / 100) * circumference;
 
-  const bgImage =
-    project.client?.logoUrl ||
-    (isCompleted
-      ? "/images/tile-review.jpg"
-      : isRevision
-      ? "/images/tile-tunnel.jpg"
-      : "/images/tile-projects.jpg");
-
   return (
     <motion.div variants={TILE_STAGGER_ITEM}>
       <VerticalTile
         layoutId={`${layoutPrefix}-project-tile-${project.id}`}
         onClick={() => router.push(`/projects/${project.id}`)}
         accent={accent}
-        backgroundImage={bgImage}
         ariaLabel={`Open ${brandName} project`}
         topRight={<Badge variant={badgeTone}>{statusLabel}</Badge>}
         visual={

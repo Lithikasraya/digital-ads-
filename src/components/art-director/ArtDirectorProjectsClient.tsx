@@ -444,8 +444,8 @@ export function ArtDirectorProjectsClient({
             className="flex flex-1 flex-col items-center justify-center py-6"
           >
             <div className="mb-8 text-center">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#5DA5E5]/25 bg-surface/80 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#22395C] shadow-2xs backdrop-blur-md dark:border-[#CDD5E3]/15 dark:bg-[#0C1A30]/80 dark:text-[#CDD5E3]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#8AC4FF]" />
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#5DA5E5]/35 bg-[#0B1830]/75 px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#CDD5E3] shadow-[0_0_24px_rgba(93,165,229,0.22),inset_0_1px_0_rgba(205,213,227,0.18)] backdrop-blur-xl">
+                <span className="animate-neon-pulse h-1.5 w-1.5 rounded-full bg-[#8AC4FF] shadow-[0_0_10px_rgba(138,196,255,0.9)]" />
                 Art Director Studio
               </span>
               <h1 className="mt-3 font-heading text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
@@ -457,27 +457,32 @@ export function ArtDirectorProjectsClient({
             </div>
 
             <ScrollReveal className="mb-7 grid w-full max-w-xl grid-cols-3 gap-3">
-              <GlowCard className="px-4 py-3 text-center">
-                <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#8FA3BF]">
+              <GlowCard className="px-4 pb-0 pt-3.5 text-center">
+                <p className="inline-flex items-center justify-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.14em] text-[#8FA3BF]">
+                  <span className="animate-neon-pulse h-1.5 w-1.5 rounded-full bg-[#CDD5E3]" />
                   Projects
                 </p>
-                <p className="mt-1 font-display text-2xl font-bold text-[#E6EEF9]">
+                <p className="mt-1 pb-3 font-display text-2xl font-bold text-[#E6EEF9] drop-shadow-[0_0_12px_rgba(93,165,229,0.45)]">
                   <CountUpStat value={projects.length} />
                 </p>
+                <div className="stat-glow-line" />
               </GlowCard>
-              <GlowCard className="px-4 py-3 text-center">
-                <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#8FA3BF]">
+              <GlowCard className="px-4 pb-0 pt-3.5 text-center">
+                <p className="inline-flex items-center justify-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.14em] text-[#8FA3BF]">
+                  <span className="animate-neon-pulse h-1.5 w-1.5 rounded-full bg-[#5DA5E5]" />
                   Clients
                 </p>
-                <p className="mt-1 font-display text-2xl font-bold text-[#8AC4FF]">
+                <p className="mt-1 pb-3 font-display text-2xl font-bold text-[#8AC4FF] drop-shadow-[0_0_14px_rgba(93,165,229,0.65)]">
                   <CountUpStat value={clients.length} />
                 </p>
+                <div className="stat-glow-line" />
               </GlowCard>
-              <GlowCard className="px-4 py-3 text-center">
-                <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#8FA3BF]">
+              <GlowCard className="px-4 pb-0 pt-3.5 text-center">
+                <p className="inline-flex items-center justify-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.14em] text-[#8FA3BF]">
+                  <span className="animate-neon-pulse h-1.5 w-1.5 rounded-full bg-[#795ACE]" />
                   Pending
                 </p>
-                <p className="mt-1 font-display text-2xl font-bold text-[#CBB8FF]">
+                <p className="mt-1 pb-3 font-display text-2xl font-bold text-[#CBB8FF] drop-shadow-[0_0_14px_rgba(121,90,206,0.55)]">
                   <CountUpStat
                     value={
                       projects.filter(
@@ -486,6 +491,7 @@ export function ArtDirectorProjectsClient({
                     }
                   />
                 </p>
+                <div className="stat-glow-line" />
               </GlowCard>
             </ScrollReveal>
 
@@ -500,7 +506,6 @@ export function ArtDirectorProjectsClient({
                   layoutId="living-ad-projects"
                   onClick={() => navigateView("projects")}
                   accent="indigo"
-                  backgroundImage="/images/tile-projects.jpg"
                   ariaLabel="Open Projects Workspace"
                   topRight={<Badge variant="indigo">{projects.length} Total</Badge>}
                   visual={
@@ -526,7 +531,6 @@ export function ArtDirectorProjectsClient({
                   layoutId="living-ad-users"
                   onClick={() => navigateView("users")}
                   accent="lime"
-                  backgroundImage="/images/tile-roles.jpg"
                   ariaLabel="Open Role Assignment"
                   topRight={<Badge variant="lime">{profiles.length} Members</Badge>}
                   visual={
@@ -561,17 +565,18 @@ export function ArtDirectorProjectsClient({
               transition={{ duration: 0.22 }}
               className="group relative overflow-hidden rounded-3xl border border-[#5DA5E5]/30 bg-surface/90 shadow-xl shadow-[#22395C]/8 ring-1 ring-inset ring-white/45 backdrop-blur-2xl dark:border-[#CDD5E3]/15 dark:bg-[#0C1A30]/90 dark:ring-white/8 dark:shadow-black/45"
             >
-              {/* Atmospheric studio backdrop */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={selectedClient?.logoUrl || "/images/tile-projects.jpg"}
-                alt=""
+              {/* Pure CSS neon radial glow & faint circuit grid backdrop */}
+              <div
                 aria-hidden
-                className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-25 transition-transform duration-500 group-hover:scale-[1.02] dark:opacity-35"
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  background:
+                    "radial-gradient(ellipse 58% 65% at 18% 24%, rgba(93,165,229,0.22) 0%, transparent 70%), radial-gradient(ellipse 46% 55% at 88% 82%, rgba(121,90,206,0.14) 0%, transparent 72%)",
+                }}
               />
               <div
                 aria-hidden
-                className="pointer-events-none absolute inset-0 bg-gradient-to-r from-surface/95 via-surface/85 to-surface/65 dark:from-[#050D1B]/95 dark:via-[#050D1B]/85 dark:to-[#050D1B]/60"
+                className="studio-dot-grid pointer-events-none absolute inset-0 opacity-25"
               />
 
               <div className="relative z-10 p-6 sm:p-8 space-y-6">
@@ -783,7 +788,6 @@ export function ArtDirectorProjectsClient({
                           layoutId={`client-tile-${c.id}`}
                           onClick={() => selectClientTab(c.id)}
                           accent={accent}
-                          backgroundImage={c.logoUrl || "/images/tile-brand.jpg"}
                           ariaLabel={`Open ${c.businessName} projects`}
                           topRight={
                             <Badge variant={accent === "lime" ? "lime" : accent === "amber" ? "amber" : "indigo"}>

@@ -247,7 +247,6 @@ export function RoleAssignmentGallery({
           <VerticalTile
             onClick={() => setInviteOpen(true)}
             accent="indigo"
-            backgroundImage="/images/tile-roles.jpg"
             ariaLabel="Add Member"
             className="border-dashed border-[#5DA5E5]/45 bg-[#5DA5E5]/5 dark:bg-[#22395C]/20"
             topRight={<Badge variant="indigo">Invite</Badge>}
@@ -290,7 +289,6 @@ export function RoleAssignmentGallery({
                 layoutId={`member-tile-${u.id}`}
                 onClick={() => openEdit(u.id)}
                 accent={u.isActive ? (u.roleKey === "art_director" ? "indigo" : "lime") : "amber"}
-                backgroundImage="/images/tile-roles.jpg"
                 ariaLabel={`Edit ${u.fullName}`}
                 topRight={
                   <Badge variant={u.isActive ? "lime" : "danger"}>
