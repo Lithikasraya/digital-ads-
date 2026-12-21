@@ -84,7 +84,7 @@ export function ProjectTunnel({
           </span>
         </div>
 
-        <span className="rounded-full border border-[#5DA5E5]/30 bg-[#5DA5E5]/10 px-3 py-0.5 text-[11px] font-semibold tabular-nums text-[#22395C] dark:text-[#CDD5E3]">
+        <span className="rounded-full border border-[#5DA5E5]/35 bg-[#0B1830]/75 px-3 py-0.5 text-[11px] font-semibold tabular-nums text-[#8AC4FF] shadow-[0_0_16px_-4px_rgba(93,165,229,0.45)] backdrop-blur-md">
           {progress}% Complete
         </span>
       </div>
@@ -98,10 +98,10 @@ export function ProjectTunnel({
           className={cn(
             "h-full rounded-full shadow-xs",
             status === "completed" || status === "internally_approved"
-              ? "bg-gradient-to-r from-[#87BD12] to-[#8AC4FF]"
+              ? "bg-gradient-to-r from-[#4978B6] via-[#5DA5E5] to-[#8AC4FF] shadow-[0_0_14px_rgba(93,165,229,0.65)]"
               : isRevision
               ? "bg-gradient-to-r from-amber-500 to-amber-300"
-              : "bg-gradient-to-r from-[#22395C] via-[#5DA5E5] to-[#9E88FF]"
+              : "bg-gradient-to-r from-[#4978B6] via-[#5DA5E5] to-[#795ACE] shadow-[0_0_12px_rgba(93,165,229,0.45)]"
           )}
         />
       </div>

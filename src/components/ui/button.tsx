@@ -8,7 +8,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-gradient-to-r from-[#4978B6] to-[#5DA5E5] text-white font-semibold shadow-[0_0_22px_-6px_rgba(93,165,229,0.55)] ring-1 ring-inset ring-white/20 hover:shadow-[0_0_32px_-4px_rgba(93,165,229,0.8)] hover:brightness-110 active:scale-[0.98]",
+          "relative overflow-hidden bg-gradient-to-r from-[#4978B6] to-[#5DA5E5] text-white font-semibold shadow-[0_0_22px_-6px_rgba(93,165,229,0.55)] ring-1 ring-inset ring-white/20 hover:shadow-[0_0_34px_-4px_rgba(93,165,229,0.85)] hover:brightness-110 active:scale-[0.98] after:pointer-events-none after:absolute after:inset-0 after:-translate-x-full after:bg-gradient-to-r after:from-transparent after:via-white/25 after:to-transparent after:transition-transform after:duration-500 hover:after:translate-x-full",
         lime:
           "bg-gradient-to-r from-[#5DA5E5] to-[#8AC4FF] text-[#041022] font-semibold shadow-[0_0_22px_-6px_rgba(138,196,255,0.6)] ring-1 ring-inset ring-white/30 hover:brightness-105 active:scale-[0.98]",
         secondary:
