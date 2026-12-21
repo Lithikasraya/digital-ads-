@@ -20,11 +20,10 @@ import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import type { SupabaseReadinessReport } from "@/lib/supabase/readiness";
 
 interface LoginFormProps {
-  previewMode: boolean;
   readiness?: SupabaseReadinessReport | null;
 }
 
-export function LoginForm({ previewMode, readiness = null }: LoginFormProps) {
+export function LoginForm({ readiness = null }: LoginFormProps) {
   const router = useRouter();
   const [mode, setMode] = useState<"signin" | "forgot">("signin");
   const [email, setEmail] = useState("");
@@ -357,19 +356,6 @@ export function LoginForm({ previewMode, readiness = null }: LoginFormProps) {
               Existing tables preserved: <code>{readiness.existingTables.join(", ")}</code>
             </p>
           )}
-        </div>
-      )}
-
-      {/* Preserved Development Preview Mode Banner */}
-      {previewMode && (
-        <div className="rounded-2xl border border-[#5DA5E5]/35 bg-[#0B1830]/88 p-4 text-xs text-[#CDD5E3] shadow-lg backdrop-blur-xl">
-          <p className="font-semibold text-[#8AC4FF]">Development Preview Mode</p>
-          <div className="mt-2 grid grid-cols-1 gap-1 rounded-xl border border-[#5DA5E5]/20 bg-[#050D1B]/80 p-2.5 font-mono text-[11px] text-[#CDD5E3]">
-            <div>Art Director: director@gmail.com</div>
-            <div>Team (Content): arjun@datai2i.com</div>
-            <div>Team (Web Dev): meera@datai2i.com</div>
-            <div>Team (Marketing): kabir@datai2i.com</div>
-          </div>
         </div>
       )}
     </motion.div>

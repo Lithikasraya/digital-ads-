@@ -21,7 +21,7 @@ export default async function LoginPage() {
 
   return (
     <main className="flex min-h-screen w-full items-center justify-center px-5 py-10 md:justify-end md:px-10 lg:px-16 xl:px-24">
-      <LoginForm previewMode={!supabaseReady} readiness={readiness} />
+      <LoginForm readiness={readiness} />
     </main>
   );
 }
