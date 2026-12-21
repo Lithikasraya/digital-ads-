@@ -97,8 +97,8 @@ export function TeamProjectsClient({
             className="flex flex-1 flex-col items-center justify-center py-6"
           >
             <div className="mb-8 text-center">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#5DA5E5]/25 bg-surface/80 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#22395C] shadow-2xs backdrop-blur-md dark:border-[#CDD5E3]/15 dark:bg-[#0C1A30]/80 dark:text-[#CDD5E3]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#8AC4FF]" />
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#5DA5E5]/35 bg-[#0B1830]/75 px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#CDD5E3] shadow-[0_0_24px_rgba(93,165,229,0.22),inset_0_1px_0_rgba(205,213,227,0.18)] backdrop-blur-xl">
+                <span className="animate-neon-pulse h-1.5 w-1.5 rounded-full bg-[#8AC4FF] shadow-[0_0_10px_rgba(138,196,255,0.9)]" />
                 Team Studio
               </span>
               <h1 className="mt-3 font-heading text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
