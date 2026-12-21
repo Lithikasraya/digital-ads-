@@ -72,7 +72,6 @@ export function BackgroundScene() {
     new Array(FRAME_COUNT).fill(null)
   );
   const [hasFirstFrame, setHasFirstFrame] = useState(false);
-  const [readyCount, setReadyCount] = useState(0);
 
   // Seamless ping-pong sequence: 0..19..1
   const sequence = useMemo(() => {
@@ -124,7 +123,7 @@ export function BackgroundScene() {
 
         slotArray[index] = decoded;
         if (index === 0) setHasFirstFrame(true);
-        setReadyCount((c) => c + 1);
+        else setHasFirstFrame((prev) => prev || true);
       } catch {
         // Ignore single frame decode failure gracefully
       }
@@ -148,7 +147,7 @@ export function BackgroundScene() {
 
   // Crisp single-frame ping-pong loop (NO cross-fade alpha blending)
   useEffect(() => {
-    if (!isAuth || (!hasFirstFrame && readyCount === 0)) return;
+    if (!isAuth || !hasFirstFrame) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d", { alpha: false });
@@ -238,7 +237,7 @@ export function BackgroundScene() {
       window.removeEventListener("resize", resize);
       document.removeEventListener("visibilitychange", handleVisibility);
     };
-  }, [isAuth, hasFirstFrame, readyCount, focalX, focalY, sequence]);
+  }, [isAuth, hasFirstFrame, focalX, focalY, sequence]);
 
   // Non-auth inner pages: pure static deep-navy glow background (no animation, no frame loads)
   if (!isAuth) {
@@ -289,7 +288,7 @@ export function BackgroundScene() {
           style={{
             objectPosition: "50% 48%",
             filter: "url(#da-unsharp) contrast(1.08) saturate(1.1)",
-            opacity: hasFirstFrame || readyCount > 0 ? 0 : 1,
+            opacity: hasFirstFrame ? 0 : 1,
           }}
         />
 
@@ -299,7 +298,7 @@ export function BackgroundScene() {
           className="absolute inset-0 h-full w-full"
           style={{
             filter: "url(#da-unsharp) contrast(1.08) saturate(1.1)",
-            opacity: hasFirstFrame || readyCount > 0 ? 1 : 0,
+            opacity: hasFirstFrame ? 1 : 0,
           }}
         />
       </div>
